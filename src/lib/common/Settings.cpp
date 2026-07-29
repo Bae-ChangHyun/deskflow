@@ -213,6 +213,9 @@ QVariant Settings::defaultValue(const QString &key)
   if (key == Client::YScrollScale || key == Client::XScrollScale)
     return 1.0;
 
+  if (key == Client::MemoryWatchdogLimitMb)
+    return 1024;
+
   if (key == Server::Protocol)
     return networkProtocolToOption(NetworkProtocol::Barrier);
 
