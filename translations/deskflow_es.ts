@@ -189,6 +189,34 @@ p, li { white-space: pre-wrap; }
         <source>Use dynamic reconnection time based on connection attempts</source>
         <translation type="unfinished">Utilizar un tiempo de reconexión dinámico basado en los intentos de conexión</translation>
     </message>
+    <message>
+        <source>macOS Reliability</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Restart the client core shortly after macOS wakes to avoid stale connections.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Restart client core after waking from sleep</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Restart the client core when its resident memory reaches the configured limit. This briefly interrupts the connection.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Restart client core when memory exceeds the limit</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Memory limit</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source> MiB</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>FingerprintDialog</name>
