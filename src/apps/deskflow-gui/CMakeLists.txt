@@ -45,9 +45,8 @@ target_link_libraries(
   ${target}
   gui
   common
-  Qt6::Core
   Qt6::Widgets
-  Qt6::Network)
+)
 
 install(
   TARGETS ${target}
