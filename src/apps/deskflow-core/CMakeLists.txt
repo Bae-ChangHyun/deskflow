@@ -27,17 +27,10 @@ endif()
 
 target_link_libraries(
   ${target}
-  arch
-  base
   client
-  io
-  mt
-  net
-  platform
   server
-  app
-  Qt6::Widgets
-  ${libs})
+  Qt::Widgets
+)
 
 install(
   TARGETS ${target}
