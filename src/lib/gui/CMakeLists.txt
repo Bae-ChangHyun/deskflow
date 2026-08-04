@@ -124,6 +124,7 @@ add_library(${target} STATIC
 
 target_link_libraries(
   ${target}
+  app
   common
   platform
   Qt6::Core
