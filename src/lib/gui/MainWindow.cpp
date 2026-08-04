@@ -167,10 +167,19 @@ MainWindow::MainWindow()
 #ifdef Q_OS_MACOS
   // Route native quits (Cmd+Q / Apple menu Quit / Dock "Quit") to the usual close-to-tray decision instead.
   installQuitHandler([this] { return !maybeHideToTray(); });
+  installWakeHandler([this] { handleMacWake(); });
+
+  m_clientMemoryWatchdogTimer.setInterval(60 * 1000);
+  connect(&m_clientMemoryWatchdogTimer, &QTimer::timeout, this, &MainWindow::checkClientMemoryWatchdog);
+  m_clientMemoryWatchdogTimer.start();
 #endif
 }
 MainWindow::~MainWindow()
 {
+#ifdef Q_OS_MACOS
+  installWakeHandler({});
+#endif
+
   // Stop network monitoring
   if (m_networkMonitor) {
     m_networkMonitor->stopMonitoring();
@@ -500,6 +509,55 @@ void MainWindow::openSettings()
 void MainWindow::resetCore()
 {
   m_coreProcess.restart();
+}
+
+void MainWindow::handleMacWake()
+{
+#ifdef Q_OS_MACOS
+  if (m_wakeRestartPending || !Settings::value(Settings::Client::RestartOnWake).toBool() ||
+      m_coreProcess.mode() != CoreMode::Client || !m_coreProcess.isStarted()) {
+    return;
+  }
+
+  m_wakeRestartPending = true;
+  qInfo("macOS wake detected; scheduling client core restart");
+  QTimer::singleShot(2000, this, [this] {
+    m_wakeRestartPending = false;
+    if (Settings::value(Settings::Client::RestartOnWake).toBool() && m_coreProcess.mode() == CoreMode::Client &&
+        m_coreProcess.isStarted()) {
+      qInfo("restarting client core after macOS wake");
+      m_coreProcess.restart();
+    }
+  });
+#endif
+}
+
+void MainWindow::checkClientMemoryWatchdog()
+{
+#ifdef Q_OS_MACOS
+  if (m_wakeRestartPending || !Settings::value(Settings::Client::MemoryWatchdog).toBool() ||
+      m_coreProcess.mode() != CoreMode::Client || !m_coreProcess.isStarted()) {
+    return;
+  }
+
+  const auto residentBytes = m_coreProcess.residentMemoryBytes();
+  if (!residentBytes.has_value()) {
+    return;
+  }
+
+  constexpr quint64 bytesPerMiB = 1024 * 1024;
+  const auto limitMb = qMax(256, Settings::value(Settings::Client::MemoryWatchdogLimitMb).toInt());
+  const auto limitBytes = static_cast<quint64>(limitMb) * bytesPerMiB;
+  if (residentBytes.value() < limitBytes) {
+    return;
+  }
+
+  qWarning(
+      "client core memory watchdog reached %llu MiB (limit: %d MiB); restarting",
+      static_cast<unsigned long long>(residentBytes.value() / bytesPerMiB), limitMb
+  );
+  m_coreProcess.restart();
+#endif
 }
 
 void MainWindow::showMyFingerprint()

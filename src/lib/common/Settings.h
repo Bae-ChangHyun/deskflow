@@ -36,6 +36,9 @@ public:
   struct Client
   {
     inline static const auto DynamicConnectionRetry = QStringLiteral("client/dynamicConnectionInterval");
+    inline static const auto RestartOnWake = QStringLiteral("client/restartOnWake");
+    inline static const auto MemoryWatchdog = QStringLiteral("client/memoryWatchdog");
+    inline static const auto MemoryWatchdogLimitMb = QStringLiteral("client/memoryWatchdogLimitMb");
     inline static const auto InvertYScroll = QStringLiteral("client/invertYScroll");
     inline static const auto InvertXScroll = QStringLiteral("client/invertXScroll");
     inline static const auto YScrollScale = QStringLiteral("client/yScrollScale");
@@ -245,6 +248,9 @@ private:
 
   inline static const QStringList m_validKeys = {
       Client::DynamicConnectionRetry
+    , Client::RestartOnWake
+    , Client::MemoryWatchdog
+    , Client::MemoryWatchdogLimitMb
     , Client::InvertYScroll
     , Client::InvertXScroll
     , Client::LanguageSync
@@ -321,6 +327,8 @@ private:
     , Core::EnableEnterCommand
     , Core::EnableExitCommand
     , Client::DynamicConnectionRetry
+    , Client::RestartOnWake
+    , Client::MemoryWatchdog
     , Client::InvertYScroll
     , Client::InvertXScroll
     , Log::ToFile
