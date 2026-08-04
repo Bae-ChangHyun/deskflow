@@ -5,9 +5,11 @@
  * SPDX-License-Identifier: GPL-2.0-only WITH LicenseRef-OpenSSL-Exception
  */
 
+#include "common/Settings.h" // must include first
 #include "platform/OSXKeyState.h"
 #include "arch/Arch.h"
 #include "base/Log.h"
+#include "deskflow/KeyMap.h"
 #include "platform/OSXMediaKeySupport.h"
 #include "platform/OSXUchrKeyResource.h"
 
@@ -207,6 +209,96 @@ void OSXKeyState::init()
 
     m_virtualKeyMap[s_controlKeys[i].m_virtualKey] = s_controlKeys[i].m_keyID;
   }
+}
+
+KeyID OSXKeyState::inputSourceSwitchKey() const
+{
+  if (!Settings::value(Settings::Client::InputSourceSwitch).toBool()) {
+    return kKeyNone;
+  }
+
+  const auto name = Settings::value(Settings::Client::InputSourceSwitchKey).toString().toStdString();
+  KeyID id = kKeyNone;
+  if (!deskflow::KeyMap::parseKey(name, id)) {
+    LOG_WARN("input source switch key is not a known key: %s", name.c_str());
+    return kKeyNone;
+  }
+
+  return id;
+}
+
+bool OSXKeyState::switchInputSource() const
+{
+  auto filter = CFDictionaryCreateMutable(
+      kCFAllocatorDefault, 0, &kCFTypeDictionaryKeyCallBacks, &kCFTypeDictionaryValueCallBacks
+  );
+  if (filter == nullptr) {
+    LOG_WARN("could not allocate input source filter");
+    return false;
+  }
+
+  CFDictionaryAddValue(filter, kTISPropertyInputSourceCategory, kTISCategoryKeyboardInputSource);
+  CFDictionaryAddValue(filter, kTISPropertyInputSourceIsSelectCapable, kCFBooleanTrue);
+
+  auto sources = TISCreateInputSourceList(filter, false);
+  CFRelease(filter);
+  if (sources == nullptr) {
+    LOG_WARN("could not read the list of input sources");
+    return false;
+  }
+
+  const auto count = CFArrayGetCount(sources);
+  if (count < 2) {
+    LOG_WARN("cannot switch input source, only %ld selectable source(s) are enabled", count);
+    CFRelease(sources);
+    return false;
+  }
+
+  CFIndex currentIndex = -1;
+  if (auto current = TISCopyCurrentKeyboardInputSource(); current != nullptr) {
+    const auto currentId = TISGetInputSourceProperty(current, kTISPropertyInputSourceID);
+    for (CFIndex i = 0; i < count && currentId != nullptr; ++i) {
+      auto source = static_cast<TISInputSourceRef>(const_cast<void *>(CFArrayGetValueAtIndex(sources, i)));
+      if (auto id = TISGetInputSourceProperty(source, kTISPropertyInputSourceID);
+          id != nullptr && CFEqual(static_cast<CFStringRef>(id), static_cast<CFStringRef>(currentId))) {
+        currentIndex = i;
+        break;
+      }
+    }
+    CFRelease(current);
+  }
+
+  auto next =
+      static_cast<TISInputSourceRef>(const_cast<void *>(CFArrayGetValueAtIndex(sources, (currentIndex + 1) % count)));
+  const auto status = TISSelectInputSource(next);
+  CFRelease(sources);
+
+  if (status != noErr) {
+    LOG_WARN("could not select the next input source, error %d", static_cast<int>(status));
+    return false;
+  }
+
+  return true;
+}
+
+void OSXKeyState::fakeKeyDown(KeyID id, KeyModifierMask mask, KeyButton button, const std::string &lang)
+{
+  if (const auto switchKey = inputSourceSwitchKey(); switchKey != kKeyNone && id == switchKey && switchInputSource()) {
+    return;
+  }
+
+  KeyState::fakeKeyDown(id, mask, button, lang);
+}
+
+bool OSXKeyState::fakeKeyRepeat(
+    KeyID id, KeyModifierMask mask, int32_t count, KeyButton button, const std::string &lang
+)
+{
+  if (const auto switchKey = inputSourceSwitchKey(); switchKey != kKeyNone && id == switchKey) {
+    return true;
+  }
+
+  return KeyState::fakeKeyRepeat(id, mask, count, button, lang);
 }
 
 KeyModifierMask OSXKeyState::mapModifiersFromOSX(uint32_t mask) const

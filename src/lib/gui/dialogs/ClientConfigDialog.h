@@ -40,6 +40,22 @@ private:
   void initConnections() const;
 
   /**
+   * @brief fillInputSourceKeys populate the input source key combo box
+   */
+  void fillInputSourceKeys() const;
+
+  /**
+   * @brief setInputSourceKey select the combo box entry for the given key name
+   */
+  void setInputSourceKey(const QString &keyName) const;
+
+  /**
+   * @brief inputSourceKey
+   * @return the key name selected in the input source key combo box
+   */
+  QString inputSourceKey() const;
+
+  /**
    * @brief isModified
    * @return true when any client settings in the gui do not match the stored settings values.
    */
