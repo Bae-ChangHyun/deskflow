@@ -979,6 +979,14 @@ Inoltre, verifica di poter %1 il file di configurazione del server: %2</translat
         <translation>Il nome dello schermo non può essere uguale a un alias. Rimuovi l&apos;alias o modifica il nome dello schermo.</translation>
     </message>
     <message>
+        <source>Unknown key: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>%1 is already mapped</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Alt Gr</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1000,6 +1008,26 @@ Inoltre, verifica di poter %1 il file di configurazione del server: %2</translat
     </message>
     <message>
         <source> %</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Key Mappings</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Key arriving from this computer.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Key sent to this screen instead.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A&amp;dd</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>R&amp;emove</source>
         <translation type="unfinished"></translation>
     </message>
 </context>

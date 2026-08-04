@@ -979,6 +979,14 @@ Additionally, check you are able to %1 the server config file: %2</source>
         <translation>Имя экрана не может совпадать с псевдонимом. Удалите псевдоним или измените имя экрана.</translation>
     </message>
     <message>
+        <source>Unknown key: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>%1 is already mapped</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Alt Gr</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1000,6 +1008,26 @@ Additionally, check you are able to %1 the server config file: %2</source>
     </message>
     <message>
         <source> %</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Key Mappings</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Key arriving from this computer.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Key sent to this screen instead.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A&amp;dd</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>R&amp;emove</source>
         <translation type="unfinished"></translation>
     </message>
 </context>

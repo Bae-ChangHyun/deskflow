@@ -981,6 +981,14 @@ Additionally, check you are able to %1 the server config file: %2</source>
         <translation>屏幕名称不能与别名相同。请移除别名或更改屏幕名称。</translation>
     </message>
     <message>
+        <source>Unknown key: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>%1 is already mapped</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Alt Gr</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1002,6 +1010,26 @@ Additionally, check you are able to %1 the server config file: %2</source>
     </message>
     <message>
         <source> %</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Key Mappings</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Key arriving from this computer.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Key sent to this screen instead.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A&amp;dd</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>R&amp;emove</source>
         <translation type="unfinished"></translation>
     </message>
 </context>

@@ -979,6 +979,14 @@ Additionally, check you are able to %1 the server config file: %2</source>
         <translation>컴퓨터 이름은 별칭과 같을 수 없습니다. 별칭을 삭제하거나 컴퓨터 이름을 변경하세요.</translation>
     </message>
     <message>
+        <source>Unknown key: %1</source>
+        <translation>알 수 없는 키: %1</translation>
+    </message>
+    <message>
+        <source>%1 is already mapped</source>
+        <translation>%1 은(는) 이미 매핑되어 있습니다</translation>
+    </message>
+    <message>
         <source>Alt Gr</source>
         <translation>Alt Gr</translation>
     </message>
@@ -1001,6 +1009,26 @@ Additionally, check you are able to %1 the server config file: %2</source>
     <message>
         <source> %</source>
         <translation> %</translation>
+    </message>
+    <message>
+        <source>Key Mappings</source>
+        <translation>키 매핑</translation>
+    </message>
+    <message>
+        <source>Key arriving from this computer.</source>
+        <translation>이 컴퓨터에서 들어오는 키입니다.</translation>
+    </message>
+    <message>
+        <source>Key sent to this screen instead.</source>
+        <translation>이 화면으로 대신 보낼 키입니다.</translation>
+    </message>
+    <message>
+        <source>A&amp;dd</source>
+        <translation>추가(&amp;D)</translation>
+    </message>
+    <message>
+        <source>R&amp;emove</source>
+        <translation>삭제(&amp;E)</translation>
     </message>
 </context>
 <context>
