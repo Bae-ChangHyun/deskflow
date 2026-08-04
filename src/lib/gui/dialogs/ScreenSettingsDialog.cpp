@@ -55,6 +55,7 @@ ScreenSettingsDialog::ScreenSettingsDialog(QWidget *parent, Screen *screen, cons
   ui->chkDeadBottomLeft->setChecked(m_screen->switchCorner(static_cast<int>(BottomLeft)));
   ui->chkDeadBottomRight->setChecked(m_screen->switchCorner(static_cast<int>(BottomRight)));
   ui->sbSwitchCornerSize->setValue(m_screen->switchCornerSize());
+  ui->sbMouseSpeed->setValue(m_screen->mouseSpeed());
 
   ui->chkFixCapsLock->setChecked(m_screen->fix(CapsLock));
   ui->chkFixNumLock->setChecked(m_screen->fix(NumLock));
@@ -113,6 +114,7 @@ void ScreenSettingsDialog::accept()
   m_screen->setSwitchCorner(BottomLeft, ui->chkDeadBottomLeft->isChecked());
   m_screen->setSwitchCorner(BottomRight, ui->chkDeadBottomRight->isChecked());
   m_screen->setSwitchCornerSize(ui->sbSwitchCornerSize->value());
+  m_screen->setMouseSpeed(ui->sbMouseSpeed->value());
 
   m_screen->setFix(CapsLock, ui->chkFixCapsLock->isChecked());
   m_screen->setFix(NumLock, ui->chkFixNumLock->isChecked());

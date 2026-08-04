@@ -1691,28 +1691,40 @@ bool Server::onMouseMovePrimary(int32_t x, int32_t y)
   return false;
 }
 
+double Server::activeScreenMouseSpeed() const
+{
+  const Config::ScreenOptions *options = m_config->getOptions(getName(m_active));
+  if (options == nullptr || !options->contains(kOptionScreenMouseSpeed)) {
+    options = m_config->getOptions("");
+  }
+
+  if (options == nullptr) {
+    return 1.0;
+  }
+
+  const auto i = options->find(kOptionScreenMouseSpeed);
+  if (i == options->end()) {
+    return 1.0;
+  }
+
+  return std::clamp(i->second, kMinMouseSpeed, kMaxMouseSpeed) / 100.0;
+}
+
 void Server::onMouseMoveSecondary(int32_t dx, int32_t dy)
 {
   LOG_VERBOSE("mouse move on secondary: %+d,%+d", dx, dy);
-
-  // TODO: move this to client side and use a qt setting or cli arg instead of env var.
-  const static auto adjustEnv = "DESKFLOW_MOUSE_ADJUSTMENT";
-  if (const char *envVal = std::getenv(adjustEnv); envVal) {
-    try {
-      double multiplier = std::stod(envVal);
-      dx = static_cast<int32_t>(std::round(dx * multiplier));
-      dy = static_cast<int32_t>(std::round(dy * multiplier));
-      LOG_VERBOSE("adjusted mouse x %.2f: %+d,%+d", multiplier, dx, dy);
-    } catch (const std::exception &e) {
-      LOG_ERR("invalid %s value: %s", adjustEnv, e.what());
-    }
-  }
 
   // mouse move on secondary (client's) screen
   assert(m_active != nullptr);
   if (m_active == m_primaryClient) {
     // stale event -- we're actually on the primary screen
     return;
+  }
+
+  if (const auto multiplier = activeScreenMouseSpeed(); multiplier != 1.0) {
+    dx = static_cast<int32_t>(std::round(dx * multiplier));
+    dy = static_cast<int32_t>(std::round(dy * multiplier));
+    LOG_VERBOSE("adjusted mouse by %.2f: %+d,%+d", multiplier, dx, dy);
   }
 
   // if doing relative motion on secondary screens and we're locked

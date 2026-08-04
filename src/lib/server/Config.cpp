@@ -616,6 +616,8 @@ void Config::readSectionScreens(ConfigReadContext &s)
         addOption(screen, kOptionScreenSwitchCornerSize, s.parseInt(value));
       } else if (name == "preserveFocus") {
         addOption(screen, kOptionScreenPreserveFocus, s.parseBoolean(value));
+      } else if (name == "mouseSpeed") {
+        addOption(screen, kOptionScreenMouseSpeed, s.parseInt(value));
       } else {
         // unknown argument
         throw ServerConfigReadException(s, "unknown argument \"%{1}\"", name);
@@ -1013,6 +1015,9 @@ const char *Config::getOptionName(OptionID id)
   if (id == kOptionScreenSwitchCornerSize) {
     return "switchCornerSize";
   }
+  if (id == kOptionScreenMouseSpeed) {
+    return "mouseSpeed";
+  }
   if (id == kOptionScreenSwitchDelay) {
     return "switchDelay";
   }
@@ -1090,7 +1095,7 @@ std::string Config::getOptionValue(OptionID id, OptionValue value)
     }
   }
   if (id == kOptionHeartbeat || id == kOptionScreenSwitchCornerSize || id == kOptionScreenSwitchDelay ||
-      id == kOptionScreenSwitchTwoTap) {
+      id == kOptionScreenSwitchTwoTap || id == kOptionScreenMouseSpeed) {
     return deskflow::string::sprintf("%d", value);
   }
   if (id == kOptionScreenSwitchCorners) {
