@@ -147,8 +147,8 @@ bool ClientConfigDialog::isDefault() const
          (ui->cbMemoryWatchdog->isChecked() == Settings::defaultValue(Settings::Client::MemoryWatchdog).toBool()) &&
          (ui->sbMemoryWatchdogLimit->value() == Settings::defaultValue(Settings::Client::MemoryWatchdogLimitMb).toInt()
          ) &&
-         (ui->cbInputSourceSwitch->isChecked() ==
-          Settings::defaultValue(Settings::Client::InputSourceSwitch).toBool()) &&
+         (ui->cbInputSourceSwitch->isChecked() == Settings::defaultValue(Settings::Client::InputSourceSwitch).toBool()
+         ) &&
          (inputSourceKey() == Settings::defaultValue(Settings::Client::InputSourceSwitchKey).toString()) &&
          (ui->cbLanguageSync->isChecked() == Settings::defaultValue(Settings::Client::LanguageSync).toBool()) &&
          (ui->cbYScrollInvert->isChecked() == Settings::defaultValue(Settings::Client::InvertYScroll).toBool()) &&

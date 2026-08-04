@@ -4,9 +4,9 @@
  * SPDX-License-Identifier: GPL-2.0-only WITH LicenseRef-OpenSSL-Exception
  */
 
+#include "platform/XWindowsClipboardPNGConverter.h"
 #include "base/Log.h"
 #include "platform/XWindowsClipboardBMPConverter.h"
-#include "platform/XWindowsClipboardPNGConverter.h"
 
 #include <QBuffer>
 #include <QImage>

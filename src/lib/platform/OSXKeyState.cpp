@@ -6,7 +6,9 @@
  */
 
 #include "common/Settings.h" // must include first
+
 #include "platform/OSXKeyState.h"
+
 #include "arch/Arch.h"
 #include "base/Log.h"
 #include "deskflow/KeyMap.h"
