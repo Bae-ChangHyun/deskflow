@@ -28,6 +28,7 @@ void Screen::loadSettings(QSettingsProxy &settings)
     return;
 
   setSwitchCornerSize(settings.value("switchCornerSize").toInt());
+  setMouseSpeed(settings.value("mouseSpeed", kDefaultMouseSpeed).toInt());
 
   readSettings(settings, modifiers(), "modifier", static_cast<int>(DefaultMod), static_cast<int>(NumModifiers));
   readSettings(settings, switchCorners(), "switchCorner", false, static_cast<int>(NumSwitchCorners));
@@ -48,6 +49,7 @@ void Screen::saveSettings(QSettingsProxy &settings) const
   Settings::setValue(Settings::Screen::Aliases.arg(screenName), m_Aliases);
 
   settings.setValue("switchCornerSize", switchCornerSize());
+  settings.setValue("mouseSpeed", mouseSpeed());
 
   writeSettings(settings, modifiers(), "modifier");
   writeSettings(settings, switchCorners(), "switchCorner");
@@ -76,6 +78,8 @@ QString Screen::screensSection() const
 
   out.append(lineTemplate.arg(QStringLiteral("switchCornerSize"), QString::number(switchCornerSize())));
 
+  out.append(lineTemplate.arg(QStringLiteral("mouseSpeed"), QString::number(mouseSpeed())));
+
   return out;
 }
 
@@ -83,5 +87,6 @@ bool Screen::operator==(const Screen &screen) const
 {
   return m_Name == screen.m_Name && m_Aliases == screen.m_Aliases && m_Modifiers == screen.m_Modifiers &&
          m_SwitchCorners == screen.m_SwitchCorners && m_SwitchCornerSize == screen.m_SwitchCornerSize &&
-         m_Fixes == screen.m_Fixes && m_Swapped == screen.m_Swapped && m_isServer == screen.m_isServer;
+         m_MouseSpeed == screen.m_MouseSpeed && m_Fixes == screen.m_Fixes && m_Swapped == screen.m_Swapped &&
+         m_isServer == screen.m_isServer;
 }

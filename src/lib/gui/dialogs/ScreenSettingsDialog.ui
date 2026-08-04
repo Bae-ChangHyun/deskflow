@@ -543,6 +543,60 @@
      <item>
       <layout class="QVBoxLayout" name="layoutRightSide">
        <item>
+        <widget class="QGroupBox" name="groupPointer">
+         <property name="title">
+          <string>Pointer</string>
+         </property>
+         <layout class="QHBoxLayout" name="layoutPointer">
+          <item>
+           <widget class="QLabel" name="lblMouseSpeed">
+            <property name="text">
+             <string>&amp;Speed</string>
+            </property>
+            <property name="buddy">
+             <cstring>sbMouseSpeed</cstring>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QSpinBox" name="sbMouseSpeed">
+            <property name="toolTip">
+             <string>Pointer speed while the mouse is on this screen, relative to the server screen.</string>
+            </property>
+            <property name="suffix">
+             <string> %</string>
+            </property>
+            <property name="minimum">
+             <number>25</number>
+            </property>
+            <property name="maximum">
+             <number>400</number>
+            </property>
+            <property name="singleStep">
+             <number>5</number>
+            </property>
+            <property name="value">
+             <number>100</number>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <spacer name="horizontalSpacerMouseSpeed">
+            <property name="orientation">
+             <enum>Qt::Orientation::Horizontal</enum>
+            </property>
+            <property name="sizeHint" stdset="0">
+             <size>
+              <width>40</width>
+              <height>20</height>
+             </size>
+            </property>
+           </spacer>
+          </item>
+         </layout>
+        </widget>
+       </item>
+       <item>
         <widget class="QGroupBox" name="groupFixes">
          <property name="title">
           <string>Fixes</string>
@@ -752,6 +806,7 @@
   <tabstop>sbSwitchCornerSize</tabstop>
   <tabstop>chkDeadBottomLeft</tabstop>
   <tabstop>chkDeadBottomRight</tabstop>
+  <tabstop>sbMouseSpeed</tabstop>
   <tabstop>chkFixScrollLock</tabstop>
   <tabstop>chkFixCapsLock</tabstop>
   <tabstop>chkFixNumLock</tabstop>
