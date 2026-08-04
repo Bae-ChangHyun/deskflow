@@ -166,6 +166,30 @@ p, li { white-space: pre-wrap; }
         <translation type="unfinished">규모</translation>
     </message>
     <message>
+        <source>Right Option</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Left Option</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Right Command</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Right Control</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Hangul</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Henkan</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Close and save changes</source>
         <translation>변경 사항 저장 후 닫기</translation>
     </message>
@@ -216,6 +240,22 @@ p, li { white-space: pre-wrap; }
     <message>
         <source> MiB</source>
         <translation> MiB</translation>
+    </message>
+    <message>
+        <source>macOS Input Source</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Switch the macOS input source directly when the chosen key arrives, instead of forwarding the key. Useful for Hangul, Kana and other input toggles that have no matching key on macOS.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Switch input source with a dedicated key</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Key</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
