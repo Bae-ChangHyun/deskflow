@@ -655,8 +655,15 @@ void Config::readSectionScreens(ConfigReadContext &s)
         if (comma == std::string::npos) {
           throw ServerConfigReadException(s, "syntax for keymap: keymap = fromKey,toKey");
         }
-        const auto fromName = deskflow::string::trim(value.substr(0, comma));
-        const auto toName = deskflow::string::trim(value.substr(comma + 1));
+        const auto trim = [](std::string s) {
+          const auto first = s.find_first_not_of(" \t");
+          if (first == std::string::npos) {
+            return std::string();
+          }
+          return s.substr(first, s.find_last_not_of(" \t") - first + 1);
+        };
+        const auto fromName = trim(value.substr(0, comma));
+        const auto toName = trim(value.substr(comma + 1));
         KeyID from = kKeyNone;
         KeyID to = kKeyNone;
         if (!deskflow::KeyMap::parseKey(fromName, from) || from == kKeyNone) {
@@ -1441,8 +1448,8 @@ std::ostream &operator<<(std::ostream &s, const Config &config)
 
     if (const auto keyMap = config.getKeyMap(screen); keyMap != nullptr) {
       for (const auto &[from, to] : *keyMap) {
-        s << "\t\t" << "keymap = " << deskflow::KeyMap::formatKey(from, KeyModifierNone) << ","
-          << deskflow::KeyMap::formatKey(to, KeyModifierNone) << std::endl;
+        s << "\t\t" << "keymap = " << deskflow::KeyMap::formatKey(from, 0) << "," << deskflow::KeyMap::formatKey(to, 0)
+          << std::endl;
       }
     }
   }
