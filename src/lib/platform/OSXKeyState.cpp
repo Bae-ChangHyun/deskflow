@@ -235,6 +235,13 @@ KeyID OSXKeyState::inputSourceSwitchKey() const
 
 bool OSXKeyState::switchInputSource() const
 {
+  bool switched = false;
+  runOnMainTISQueue([this, &switched] { switched = selectNextInputSource(); });
+  return switched;
+}
+
+bool OSXKeyState::selectNextInputSource() const
+{
   CFStringRef keys[] = {kTISPropertyInputSourceCategory, kTISPropertyInputSourceIsSelectCapable};
   const void *values[] = {kTISCategoryKeyboardInputSource, kCFBooleanTrue};
   AutoCFDictionary filter(
