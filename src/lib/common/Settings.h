@@ -131,6 +131,7 @@ public:
   struct Screen
   {
     inline static const auto Aliases = QStringLiteral("screen_%1/aliases");
+    inline static const auto KeyMappings = QStringLiteral("screen_%1/keyMappings");
   };
 
   // Track Removed keys to make upgrading config easier

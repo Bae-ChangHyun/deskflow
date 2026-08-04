@@ -303,6 +303,38 @@ const NetworkAddress &Config::getDeskflowAddress() const
   return m_deskflowAddress;
 }
 
+const Config::ScreenKeyMap *Config::getKeyMap(const std::string &name) const
+{
+  const auto index = m_map.find(name);
+  if (index == m_map.end()) {
+    return nullptr;
+  }
+
+  return &index->second.m_keyMap;
+}
+
+KeyID Config::mapKey(const std::string &name, KeyID id) const
+{
+  const auto keyMap = getKeyMap(name);
+  if (keyMap == nullptr) {
+    return id;
+  }
+
+  const auto mapping = keyMap->find(id);
+  return mapping == keyMap->end() ? id : mapping->second;
+}
+
+bool Config::addKeyMapping(const std::string &name, KeyID from, KeyID to)
+{
+  const auto index = m_map.find(name);
+  if (index == m_map.end()) {
+    return false;
+  }
+
+  index->second.m_keyMap[from] = to;
+  return true;
+}
+
 const Config::ScreenOptions *Config::getOptions(const std::string &name) const
 {
   // find options
@@ -618,6 +650,22 @@ void Config::readSectionScreens(ConfigReadContext &s)
         addOption(screen, kOptionScreenPreserveFocus, s.parseBoolean(value));
       } else if (name == "mouseSpeed") {
         addOption(screen, kOptionScreenMouseSpeed, s.parseInt(value));
+      } else if (name == "keymap") {
+        const auto comma = value.find(',');
+        if (comma == std::string::npos) {
+          throw ServerConfigReadException(s, "syntax for keymap: keymap = fromKey,toKey");
+        }
+        const auto fromName = deskflow::string::trim(value.substr(0, comma));
+        const auto toName = deskflow::string::trim(value.substr(comma + 1));
+        KeyID from = kKeyNone;
+        KeyID to = kKeyNone;
+        if (!deskflow::KeyMap::parseKey(fromName, from) || from == kKeyNone) {
+          throw ServerConfigReadException(s, "unknown key \"%{1}\"", fromName);
+        }
+        if (!deskflow::KeyMap::parseKey(toName, to) || to == kKeyNone) {
+          throw ServerConfigReadException(s, "unknown key \"%{1}\"", toName);
+        }
+        addKeyMapping(screen, from, to);
       } else {
         // unknown argument
         throw ServerConfigReadException(s, "unknown argument \"%{1}\"", name);
@@ -1388,6 +1436,13 @@ std::ostream &operator<<(std::ostream &s, const Config &config)
         if (name != nullptr && !value.empty()) {
           s << "\t\t" << name << " = " << value << std::endl;
         }
+      }
+    }
+
+    if (const auto keyMap = config.getKeyMap(screen); keyMap != nullptr) {
+      for (const auto &[from, to] : *keyMap) {
+        s << "\t\t" << "keymap = " << deskflow::KeyMap::formatKey(from, KeyModifierNone) << ","
+          << deskflow::KeyMap::formatKey(to, KeyModifierNone) << std::endl;
       }
     }
   }
