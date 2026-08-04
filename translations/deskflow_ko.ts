@@ -167,27 +167,27 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>Right Option</source>
-        <translation type="unfinished"></translation>
+        <translation>오른쪽 Option</translation>
     </message>
     <message>
         <source>Left Option</source>
-        <translation type="unfinished"></translation>
+        <translation>왼쪽 Option</translation>
     </message>
     <message>
         <source>Right Command</source>
-        <translation type="unfinished"></translation>
+        <translation>오른쪽 Command</translation>
     </message>
     <message>
         <source>Right Control</source>
-        <translation type="unfinished"></translation>
+        <translation>오른쪽 Control</translation>
     </message>
     <message>
         <source>Hangul</source>
-        <translation type="unfinished"></translation>
+        <translation>한/영</translation>
     </message>
     <message>
         <source>Henkan</source>
-        <translation type="unfinished"></translation>
+        <translation>Henkan</translation>
     </message>
     <message>
         <source>Close and save changes</source>
@@ -243,19 +243,19 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>macOS Input Source</source>
-        <translation type="unfinished"></translation>
+        <translation>macOS 입력 소스</translation>
     </message>
     <message>
         <source>Switch the macOS input source directly when the chosen key arrives, instead of forwarding the key. Useful for Hangul, Kana and other input toggles that have no matching key on macOS.</source>
-        <translation type="unfinished"></translation>
+        <translation>선택한 키가 들어오면 그 키를 전달하는 대신 macOS 입력 소스를 직접 전환합니다. macOS에 대응하는 키가 없는 한글, 카나 등의 입력 전환에 유용합니다.</translation>
     </message>
     <message>
         <source>Switch input source with a dedicated key</source>
-        <translation type="unfinished"></translation>
+        <translation>전용 키로 입력 소스 전환</translation>
     </message>
     <message>
         <source>Key</source>
-        <translation type="unfinished"></translation>
+        <translation>키</translation>
     </message>
 </context>
 <context>
@@ -985,6 +985,22 @@ Additionally, check you are able to %1 the server config file: %2</source>
     <message>
         <source>Alt &amp;Gr</source>
         <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Pointer</source>
+        <translation>포인터</translation>
+    </message>
+    <message>
+        <source>&amp;Speed</source>
+        <translation>속도(&amp;S)</translation>
+    </message>
+    <message>
+        <source>Pointer speed while the mouse is on this screen, relative to the server screen.</source>
+        <translation>이 화면에 마우스가 있을 때의 포인터 속도입니다. 서버 화면을 기준으로 합니다.</translation>
+    </message>
+    <message>
+        <source> %</source>
+        <translation> %</translation>
     </message>
 </context>
 <context>
