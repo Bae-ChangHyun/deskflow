@@ -235,49 +235,56 @@ KeyID OSXKeyState::inputSourceSwitchKey() const
 
 bool OSXKeyState::switchInputSource() const
 {
-  auto filter = CFDictionaryCreateMutable(
-      kCFAllocatorDefault, 0, &kCFTypeDictionaryKeyCallBacks, &kCFTypeDictionaryValueCallBacks
+  CFStringRef keys[] = {kTISPropertyInputSourceCategory, kTISPropertyInputSourceIsSelectCapable};
+  const void *values[] = {kTISCategoryKeyboardInputSource, kCFBooleanTrue};
+  AutoCFDictionary filter(
+      CFDictionaryCreate(nullptr, (const void **)keys, values, 2, nullptr, nullptr), CFRelease // NOLINT
   );
-  if (filter == nullptr) {
-    LOG_WARN("could not allocate input source filter");
-    return false;
+
+  AutoCFArray sources(nullptr, CFRelease);
+  {
+    std::lock_guard<std::mutex> lock(g_tisMutex);
+    sources = AutoCFArray(TISCreateInputSourceList(filter.get(), false), CFRelease);
   }
 
-  CFDictionaryAddValue(filter, kTISPropertyInputSourceCategory, kTISCategoryKeyboardInputSource);
-  CFDictionaryAddValue(filter, kTISPropertyInputSourceIsSelectCapable, kCFBooleanTrue);
-
-  auto sources = TISCreateInputSourceList(filter, false);
-  CFRelease(filter);
-  if (sources == nullptr) {
+  if (!sources) {
     LOG_WARN("could not read the list of input sources");
     return false;
   }
 
-  const auto count = CFArrayGetCount(sources);
+  const auto count = CFArrayGetCount(sources.get());
   if (count < 2) {
-    LOG_WARN("cannot switch input source, only %ld selectable source(s) are enabled", count);
-    CFRelease(sources);
+    LOG_WARN("cannot switch input source, %ld selectable source(s) are enabled", count);
     return false;
   }
 
+  AutoTISInputSourceRef current(nullptr, CFRelease);
+  {
+    std::lock_guard<std::mutex> lock(g_tisMutex);
+    current = AutoTISInputSourceRef(TISCopyCurrentKeyboardInputSource(), CFRelease);
+  }
+
   CFIndex currentIndex = -1;
-  if (auto current = TISCopyCurrentKeyboardInputSource(); current != nullptr) {
-    const auto currentId = TISGetInputSourceProperty(current, kTISPropertyInputSourceID);
+  if (current) {
+    std::lock_guard<std::mutex> lock(g_tisMutex);
+    const auto currentId = TISGetInputSourceProperty(current.get(), kTISPropertyInputSourceID);
     for (CFIndex i = 0; i < count && currentId != nullptr; ++i) {
-      auto source = static_cast<TISInputSourceRef>(const_cast<void *>(CFArrayGetValueAtIndex(sources, i)));
+      auto source = (TISInputSourceRef)CFArrayGetValueAtIndex(sources.get(), i);
       if (auto id = TISGetInputSourceProperty(source, kTISPropertyInputSourceID);
           id != nullptr && CFEqual(static_cast<CFStringRef>(id), static_cast<CFStringRef>(currentId))) {
         currentIndex = i;
         break;
       }
     }
-    CFRelease(current);
   }
 
-  auto next =
-      static_cast<TISInputSourceRef>(const_cast<void *>(CFArrayGetValueAtIndex(sources, (currentIndex + 1) % count)));
-  const auto status = TISSelectInputSource(next);
-  CFRelease(sources);
+  auto next = (TISInputSourceRef)CFArrayGetValueAtIndex(sources.get(), (currentIndex + 1) % count);
+
+  OSStatus status = noErr;
+  {
+    std::lock_guard<std::mutex> lock(g_tisMutex);
+    status = TISSelectInputSource(next);
+  }
 
   if (status != noErr) {
     LOG_WARN("could not select the next input source, error %d", static_cast<int>(status));
