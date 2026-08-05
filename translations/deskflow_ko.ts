@@ -167,27 +167,27 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>Right Option</source>
-        <translation>오른쪽 Option</translation>
+        <translation type="vanished">오른쪽 Option</translation>
     </message>
     <message>
         <source>Left Option</source>
-        <translation>왼쪽 Option</translation>
+        <translation type="vanished">왼쪽 Option</translation>
     </message>
     <message>
         <source>Right Command</source>
-        <translation>오른쪽 Command</translation>
+        <translation type="vanished">오른쪽 Command</translation>
     </message>
     <message>
         <source>Right Control</source>
-        <translation>오른쪽 Control</translation>
+        <translation type="vanished">오른쪽 Control</translation>
     </message>
     <message>
         <source>Hangul</source>
-        <translation>한/영</translation>
+        <translation type="vanished">한/영</translation>
     </message>
     <message>
         <source>Henkan</source>
-        <translation>Henkan</translation>
+        <translation type="vanished">Henkan</translation>
     </message>
     <message>
         <source>Close and save changes</source>
@@ -243,19 +243,19 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>macOS Input Source</source>
-        <translation>macOS 입력 소스</translation>
+        <translation type="vanished">macOS 입력 소스</translation>
     </message>
     <message>
         <source>Switch the macOS input source directly when the chosen key arrives, instead of forwarding the key. Useful for Hangul, Kana and other input toggles that have no matching key on macOS.</source>
-        <translation>선택한 키가 들어오면 그 키를 전달하는 대신 macOS 입력 소스를 직접 전환합니다. macOS에 대응하는 키가 없는 한글, 카나 등의 입력 전환에 유용합니다.</translation>
+        <translation type="vanished">선택한 키가 들어오면 그 키를 전달하는 대신 macOS 입력 소스를 직접 전환합니다. macOS에 대응하는 키가 없는 한글, 카나 등의 입력 전환에 유용합니다.</translation>
     </message>
     <message>
         <source>Switch input source with a dedicated key</source>
-        <translation>전용 키로 입력 소스 전환</translation>
+        <translation type="vanished">전용 키로 입력 소스 전환</translation>
     </message>
     <message>
         <source>Key</source>
-        <translation>키</translation>
+        <translation type="vanished">키</translation>
     </message>
 </context>
 <context>
@@ -358,6 +358,21 @@ Do you want to connect to the server?
     <message>
         <source>Enter the specification for the hotkey:</source>
         <translation>단축키를 지정하세요:</translation>
+    </message>
+</context>
+<context>
+    <name>KeyCaptureButton</name>
+    <message>
+        <source>Press a key...</source>
+        <translation>키를 누르세요...</translation>
+    </message>
+    <message>
+        <source>Unrecognized key</source>
+        <translation>인식할 수 없는 키</translation>
+    </message>
+    <message>
+        <source>Click, then press a key</source>
+        <translation>클릭 후 키를 누르세요</translation>
     </message>
 </context>
 <context>
@@ -979,6 +994,14 @@ Additionally, check you are able to %1 the server config file: %2</source>
         <translation>컴퓨터 이름은 별칭과 같을 수 없습니다. 별칭을 삭제하거나 컴퓨터 이름을 변경하세요.</translation>
     </message>
     <message>
+        <source>Switch input source</source>
+        <translation>입력 소스 전환</translation>
+    </message>
+    <message>
+        <source>Press the key you want to map first</source>
+        <translation>매핑할 키를 먼저 눌러주세요</translation>
+    </message>
+    <message>
         <source>Unknown key: %1</source>
         <translation>알 수 없는 키: %1</translation>
     </message>
@@ -1012,15 +1035,15 @@ Additionally, check you are able to %1 the server config file: %2</source>
     </message>
     <message>
         <source>Key Mappings</source>
-        <translation>키 매핑</translation>
+        <translation type="vanished">키 매핑</translation>
     </message>
     <message>
         <source>Key arriving from this computer.</source>
-        <translation>이 컴퓨터에서 들어오는 키입니다.</translation>
+        <translation type="vanished">이 컴퓨터에서 들어오는 키입니다.</translation>
     </message>
     <message>
         <source>Key sent to this screen instead.</source>
-        <translation>이 화면으로 대신 보낼 키입니다.</translation>
+        <translation type="vanished">이 화면으로 대신 보낼 키입니다.</translation>
     </message>
     <message>
         <source>A&amp;dd</source>
@@ -1029,6 +1052,14 @@ Additionally, check you are able to %1 the server config file: %2</source>
     <message>
         <source>R&amp;emove</source>
         <translation>삭제(&amp;E)</translation>
+    </message>
+    <message>
+        <source>Extra Key Mappings</source>
+        <translation>추가 키 매핑</translation>
+    </message>
+    <message>
+        <source>What this screen should do with the key instead.</source>
+        <translation>이 화면이 그 키로 대신 할 동작입니다.</translation>
     </message>
 </context>
 <context>

@@ -166,30 +166,6 @@ p, li { white-space: pre-wrap; }
         <translation>倍率</translation>
     </message>
     <message>
-        <source>Right Option</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Left Option</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Right Command</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Right Control</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Hangul</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Henkan</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>Close and save changes</source>
         <translation>変更を保存して閉じる</translation>
     </message>
@@ -239,22 +215,6 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source> MiB</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>macOS Input Source</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Switch the macOS input source directly when the chosen key arrives, instead of forwarding the key. Useful for Hangul, Kana and other input toggles that have no matching key on macOS.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Switch input source with a dedicated key</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Key</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -358,6 +318,21 @@ Do you want to connect to the server?
     <message>
         <source>Enter the specification for the hotkey:</source>
         <translation>ホットキーの入力方法を設定:</translation>
+    </message>
+</context>
+<context>
+    <name>KeyCaptureButton</name>
+    <message>
+        <source>Press a key...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Unrecognized key</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Click, then press a key</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -981,6 +956,14 @@ Additionally, check you are able to %1 the server config file: %2</source>
         <translation>コンピューター名は別名と同じにできません。別名を削除するか、コンピューター名を変更してください。</translation>
     </message>
     <message>
+        <source>Switch input source</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Press the key you want to map first</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Unknown key: %1</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1013,23 +996,19 @@ Additionally, check you are able to %1 the server config file: %2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Key Mappings</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Key arriving from this computer.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Key sent to this screen instead.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>A&amp;dd</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <source>R&amp;emove</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Extra Key Mappings</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>What this screen should do with the key instead.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
