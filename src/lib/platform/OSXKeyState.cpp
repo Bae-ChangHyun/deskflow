@@ -5,8 +5,6 @@
  * SPDX-License-Identifier: GPL-2.0-only WITH LicenseRef-OpenSSL-Exception
  */
 
-#include "common/Settings.h" // must include first
-
 #include "platform/OSXKeyState.h"
 
 #include "arch/Arch.h"
@@ -217,22 +215,6 @@ void OSXKeyState::init()
   }
 }
 
-KeyID OSXKeyState::inputSourceSwitchKey() const
-{
-  if (!Settings::value(Settings::Client::InputSourceSwitch).toBool()) {
-    return kKeyNone;
-  }
-
-  const auto name = Settings::value(Settings::Client::InputSourceSwitchKey).toString().toStdString();
-  KeyID id = kKeyNone;
-  if (!deskflow::KeyMap::parseKey(name, id)) {
-    LOG_WARN("input source switch key is not a known key: %s", name.c_str());
-    return kKeyNone;
-  }
-
-  return id;
-}
-
 bool OSXKeyState::switchInputSource() const
 {
   bool switched = false;
@@ -303,7 +285,8 @@ bool OSXKeyState::selectNextInputSource() const
 
 void OSXKeyState::fakeKeyDown(KeyID id, KeyModifierMask mask, KeyButton button, const std::string &lang)
 {
-  if (const auto switchKey = inputSourceSwitchKey(); switchKey != kKeyNone && id == switchKey && switchInputSource()) {
+  if (id == kKeySwitchInputSource) {
+    switchInputSource();
     return;
   }
 
@@ -314,7 +297,7 @@ bool OSXKeyState::fakeKeyRepeat(
     KeyID id, KeyModifierMask mask, int32_t count, KeyButton button, const std::string &lang
 )
 {
-  if (const auto switchKey = inputSourceSwitchKey(); switchKey != kKeyNone && id == switchKey) {
+  if (id == kKeySwitchInputSource) {
     return true;
   }
 

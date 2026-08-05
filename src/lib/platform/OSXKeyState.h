@@ -99,9 +99,6 @@ protected:
 private:
   class KeyResource;
 
-  // Key that switches the input source instead of being forwarded, kKeyNone when disabled.
-  KeyID inputSourceSwitchKey() const;
-
   // Selects the next enabled keyboard input source. Returns false when there is nothing to switch to.
   bool switchInputSource() const;
 

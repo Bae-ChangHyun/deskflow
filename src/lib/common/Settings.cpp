@@ -216,9 +216,6 @@ QVariant Settings::defaultValue(const QString &key)
   if (key == Client::MemoryWatchdogLimitMb)
     return 1024;
 
-  if (key == Client::InputSourceSwitchKey)
-    return QStringLiteral("Alt_R");
-
   if (key == Server::Protocol)
     return networkProtocolToOption(NetworkProtocol::Barrier);
 

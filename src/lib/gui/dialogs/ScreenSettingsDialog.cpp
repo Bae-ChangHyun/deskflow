@@ -14,6 +14,7 @@
 #include "validators/AliasValidator.h"
 #include "validators/ScreenNameValidator.h"
 #include "validators/ValidationError.h"
+#include "widgets/KeyCaptureButton.h"
 
 #include <QMessageBox>
 
@@ -141,43 +142,51 @@ void ScreenSettingsDialog::accept()
 
 void ScreenSettingsDialog::fillKeyNames() const
 {
+  ui->comboMapTo->addItem(tr("Switch input source"), QStringLiteral("SwitchInputSource"));
+
   QStringList names;
   for (const KeyNameMapEntry *entry = kKeyNameMap; entry->m_name != nullptr; ++entry) {
-    names.append(QString::fromUtf8(entry->m_name));
+    if (entry->m_id != kKeySwitchInputSource) {
+      names.append(QString::fromUtf8(entry->m_name));
+    }
   }
   names.sort(Qt::CaseInsensitive);
 
-  ui->comboMapFrom->addItems(names);
-  ui->comboMapTo->addItems(names);
-  ui->comboMapFrom->setCurrentIndex(-1);
-  ui->comboMapTo->setCurrentIndex(-1);
+  for (const auto &name : names) {
+    ui->comboMapTo->addItem(name, name);
+  }
+
+  ui->comboMapTo->setCurrentIndex(0);
 }
 
 void ScreenSettingsDialog::addKeyMapping()
 {
-  const auto from = ui->comboMapFrom->currentText().trimmed();
-  const auto to = ui->comboMapTo->currentText().trimmed();
-
-  KeyID parsed = kKeyNone;
-  if (!deskflow::KeyMap::parseKey(from.toStdString(), parsed) || parsed == kKeyNone) {
-    ui->lblMappingError->setText(tr("Unknown key: %1").arg(from));
+  const auto captured = ui->btnCaptureKey->capturedKey();
+  if (captured == kKeyNone) {
+    ui->lblMappingError->setText(tr("Press the key you want to map first"));
     return;
   }
+
+  const auto from = QString::fromStdString(deskflow::KeyMap::formatKey(captured, 0));
+  const auto to = ui->comboMapTo->currentData().isValid() && !ui->comboMapTo->currentText().isEmpty() &&
+                          ui->comboMapTo->findText(ui->comboMapTo->currentText()) >= 0
+                      ? ui->comboMapTo->currentData().toString()
+                      : ui->comboMapTo->currentText().trimmed();
+
+  KeyID parsed = kKeyNone;
   if (!deskflow::KeyMap::parseKey(to.toStdString(), parsed) || parsed == kKeyNone) {
     ui->lblMappingError->setText(tr("Unknown key: %1").arg(to));
     return;
   }
 
-  const auto entry = QStringLiteral("%1,%2").arg(from, to);
   if (!ui->listKeyMappings->findItems(from + QStringLiteral(","), Qt::MatchStartsWith).isEmpty()) {
     ui->lblMappingError->setText(tr("%1 is already mapped").arg(from));
     return;
   }
 
   ui->lblMappingError->clear();
-  new QListWidgetItem(entry, ui->listKeyMappings);
-  ui->comboMapFrom->setCurrentIndex(-1);
-  ui->comboMapTo->setCurrentIndex(-1);
+  new QListWidgetItem(QStringLiteral("%1,%2").arg(from, to), ui->listKeyMappings);
+  ui->btnCaptureKey->clear();
 }
 
 void ScreenSettingsDialog::removeKeyMapping() const

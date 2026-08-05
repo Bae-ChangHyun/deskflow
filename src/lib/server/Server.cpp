@@ -13,6 +13,7 @@
 #include "deskflow/AppUtil.h"
 #include "deskflow/DeskflowException.h"
 #include "deskflow/IPlatformScreen.h"
+#include "deskflow/KeyMap.h"
 #include "deskflow/OptionTypes.h"
 #include "deskflow/PacketStreamFilter.h"
 #include "deskflow/ProtocolTypes.h"
@@ -1521,8 +1522,13 @@ void Server::onScreensaver(bool activated)
 KeyID Server::mapKeyForScreen(const std::string &screen, KeyID id) const
 {
   const auto mapped = m_config->mapKey(screen, id);
-  if (mapped != id) {
-    LOG_DEBUG("remapped key %d to %d for %s", id, mapped, screen.c_str());
+  if (mapped == id) {
+    LOG_DEBUG("key %s to %s", deskflow::KeyMap::formatKey(id, 0).c_str(), screen.c_str());
+  } else {
+    LOG_DEBUG(
+        "key %s mapped to %s for %s", deskflow::KeyMap::formatKey(id, 0).c_str(),
+        deskflow::KeyMap::formatKey(mapped, 0).c_str(), screen.c_str()
+    );
   }
 
   return mapped;
