@@ -73,6 +73,12 @@ ScreenSettingsDialog::ScreenSettingsDialog(QWidget *parent, Screen *screen, cons
   connect(ui->buttonBox, &QDialogButtonBox::accepted, this, &ScreenSettingsDialog::accept);
   connect(ui->buttonBox, &QDialogButtonBox::rejected, this, &ScreenSettingsDialog::reject);
   connect(ui->btnAddMapping, &QPushButton::clicked, this, &ScreenSettingsDialog::addKeyMapping);
+  connect(ui->btnCaptureTo, &KeyCaptureButton::keyCaptured, this, [this] { ui->comboMapTo->setCurrentIndex(0); });
+  connect(ui->comboMapTo, &QComboBox::currentIndexChanged, this, [this](int index) {
+    if (index > 0) {
+      ui->btnCaptureTo->clear();
+    }
+  });
   connect(ui->btnRemoveMapping, &QPushButton::clicked, this, &ScreenSettingsDialog::removeKeyMapping);
   connect(ui->listKeyMappings, &QListWidget::itemSelectionChanged, this, &ScreenSettingsDialog::keyMappingSelected);
   connect(ui->btnAddAlias, &QPushButton::clicked, this, &ScreenSettingsDialog::addAlias);
@@ -142,6 +148,7 @@ void ScreenSettingsDialog::accept()
 
 void ScreenSettingsDialog::fillKeyNames() const
 {
+  ui->comboMapTo->addItem(QString(), QString());
   ui->comboMapTo->addItem(tr("Switch input source"), QStringLiteral("SwitchInputSource"));
 
   QStringList names;
@@ -157,6 +164,7 @@ void ScreenSettingsDialog::fillKeyNames() const
   }
 
   ui->comboMapTo->setCurrentIndex(0);
+  ui->btnCaptureTo->setToolTip(tr("Key this screen receives instead."));
 }
 
 void ScreenSettingsDialog::addKeyMapping()
@@ -168,10 +176,20 @@ void ScreenSettingsDialog::addKeyMapping()
   }
 
   const auto from = QString::fromStdString(deskflow::KeyMap::formatKey(captured, 0));
-  const auto to = ui->comboMapTo->currentData().isValid() && !ui->comboMapTo->currentText().isEmpty() &&
-                          ui->comboMapTo->findText(ui->comboMapTo->currentText()) >= 0
-                      ? ui->comboMapTo->currentData().toString()
-                      : ui->comboMapTo->currentText().trimmed();
+
+  QString to;
+  if (const auto capturedTo = ui->btnCaptureTo->capturedKey(); capturedTo != kKeyNone) {
+    to = QString::fromStdString(deskflow::KeyMap::formatKey(capturedTo, 0));
+  } else if (const auto data = ui->comboMapTo->currentData().toString(); !data.isEmpty()) {
+    to = data;
+  } else {
+    to = ui->comboMapTo->currentText().trimmed();
+  }
+
+  if (to.isEmpty()) {
+    ui->lblMappingError->setText(tr("Choose what the key should send"));
+    return;
+  }
 
   KeyID parsed = kKeyNone;
   if (!deskflow::KeyMap::parseKey(to.toStdString(), parsed) || parsed == kKeyNone) {
@@ -187,6 +205,8 @@ void ScreenSettingsDialog::addKeyMapping()
   ui->lblMappingError->clear();
   new QListWidgetItem(QStringLiteral("%1,%2").arg(from, to), ui->listKeyMappings);
   ui->btnCaptureKey->clear();
+  ui->btnCaptureTo->clear();
+  ui->comboMapTo->setCurrentIndex(0);
 }
 
 void ScreenSettingsDialog::removeKeyMapping() const
