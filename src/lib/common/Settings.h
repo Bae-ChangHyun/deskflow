@@ -39,8 +39,6 @@ public:
     inline static const auto RestartOnWake = QStringLiteral("client/restartOnWake");
     inline static const auto MemoryWatchdog = QStringLiteral("client/memoryWatchdog");
     inline static const auto MemoryWatchdogLimitMb = QStringLiteral("client/memoryWatchdogLimitMb");
-    inline static const auto InputSourceSwitch = QStringLiteral("client/inputSourceSwitch");
-    inline static const auto InputSourceSwitchKey = QStringLiteral("client/inputSourceSwitchKey");
     inline static const auto InvertYScroll = QStringLiteral("client/invertYScroll");
     inline static const auto InvertXScroll = QStringLiteral("client/invertXScroll");
     inline static const auto YScrollScale = QStringLiteral("client/yScrollScale");
@@ -254,8 +252,6 @@ private:
     , Client::RestartOnWake
     , Client::MemoryWatchdog
     , Client::MemoryWatchdogLimitMb
-    , Client::InputSourceSwitch
-    , Client::InputSourceSwitchKey
     , Client::InvertYScroll
     , Client::InvertXScroll
     , Client::LanguageSync
@@ -334,7 +330,6 @@ private:
     , Client::DynamicConnectionRetry
     , Client::RestartOnWake
     , Client::MemoryWatchdog
-    , Client::InputSourceSwitch
     , Client::InvertYScroll
     , Client::InvertXScroll
     , Log::ToFile

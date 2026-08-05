@@ -135,6 +135,7 @@ const KeyNameMapEntry kKeyNameMap[] = {
     {"Shift_L", kKeyShift_L},
     {"Shift_R", kKeyShift_R},
     {"Sleep", kKeySleep},
+    {"SwitchInputSource", kKeySwitchInputSource},
     {"Super_L", kKeySuper_L},
     {"Super_R", kKeySuper_R},
     {"SysReq", kKeySysReq},

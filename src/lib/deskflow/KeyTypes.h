@@ -292,6 +292,9 @@ static const KeyID kKeyBrightnessUp = 0xE0B9;
 static const KeyID kKeyMissionControl = 0xE0C0;
 static const KeyID kKeyLaunchpad = 0xE0C1;
 
+//! Not a key: the receiving screen switches its input source instead of typing
+static const KeyID kKeySwitchInputSource = 0xE0C2;
+
 //@}
 
 struct KeyNameMapEntry
