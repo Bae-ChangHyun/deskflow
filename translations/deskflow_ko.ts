@@ -998,8 +998,16 @@ Additionally, check you are able to %1 the server config file: %2</source>
         <translation>입력 소스 전환</translation>
     </message>
     <message>
+        <source>Key this screen receives instead.</source>
+        <translation>이 화면이 대신 받을 키입니다.</translation>
+    </message>
+    <message>
         <source>Press the key you want to map first</source>
         <translation>매핑할 키를 먼저 눌러주세요</translation>
+    </message>
+    <message>
+        <source>Choose what the key should send</source>
+        <translation>그 키가 보낼 것을 지정하세요</translation>
     </message>
     <message>
         <source>Unknown key: %1</source>
@@ -1059,7 +1067,23 @@ Additionally, check you are able to %1 the server config file: %2</source>
     </message>
     <message>
         <source>What this screen should do with the key instead.</source>
-        <translation>이 화면이 그 키로 대신 할 동작입니다.</translation>
+        <translation type="vanished">이 화면이 그 키로 대신 할 동작입니다.</translation>
+    </message>
+    <message>
+        <source>Key pressed</source>
+        <translation>누른 키</translation>
+    </message>
+    <message>
+        <source>Key sent</source>
+        <translation>보낼 키</translation>
+    </message>
+    <message>
+        <source>or</source>
+        <translation>또는</translation>
+    </message>
+    <message>
+        <source>Use this for an action, or for a key your keyboard does not have.</source>
+        <translation>동작을 지정하거나, 내 키보드에 없는 키를 고를 때 사용합니다.</translation>
     </message>
 </context>
 <context>

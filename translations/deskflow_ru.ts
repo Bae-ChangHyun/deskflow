@@ -958,7 +958,15 @@ Additionally, check you are able to %1 the server config file: %2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Key this screen receives instead.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Press the key you want to map first</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Choose what the key should send</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -1006,7 +1014,19 @@ Additionally, check you are able to %1 the server config file: %2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>What this screen should do with the key instead.</source>
+        <source>Key pressed</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Key sent</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>or</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Use this for an action, or for a key your keyboard does not have.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
