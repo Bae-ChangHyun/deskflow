@@ -956,10 +956,6 @@ Additionally, check you are able to %1 the server config file: %2</source>
         <translation>屏幕名称不能与别名相同。请移除别名或更改屏幕名称。</translation>
     </message>
     <message>
-        <source>Switch input source</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>Key this screen receives instead.</source>
         <translation type="unfinished"></translation>
     </message>

@@ -956,10 +956,6 @@ Additionally, check you are able to %1 the server config file: %2</source>
         <translation>コンピューター名は別名と同じにできません。別名を削除するか、コンピューター名を変更してください。</translation>
     </message>
     <message>
-        <source>Switch input source</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>Key this screen receives instead.</source>
         <translation type="unfinished"></translation>
     </message>

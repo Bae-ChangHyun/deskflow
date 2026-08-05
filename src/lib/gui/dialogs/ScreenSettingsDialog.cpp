@@ -149,13 +149,10 @@ void ScreenSettingsDialog::accept()
 void ScreenSettingsDialog::fillKeyNames() const
 {
   ui->comboMapTo->addItem(QString(), QString());
-  ui->comboMapTo->addItem(tr("Switch input source"), QStringLiteral("SwitchInputSource"));
 
   QStringList names;
   for (const KeyNameMapEntry *entry = kKeyNameMap; entry->m_name != nullptr; ++entry) {
-    if (entry->m_id != kKeySwitchInputSource) {
-      names.append(QString::fromUtf8(entry->m_name));
-    }
+    names.append(QString::fromUtf8(entry->m_name));
   }
   names.sort(Qt::CaseInsensitive);
 

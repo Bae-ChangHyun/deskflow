@@ -9,7 +9,6 @@
 
 #include "arch/Arch.h"
 #include "base/Log.h"
-#include "deskflow/KeyMap.h"
 #include "platform/OSXMediaKeySupport.h"
 #include "platform/OSXUchrKeyResource.h"
 
@@ -213,95 +212,6 @@ void OSXKeyState::init()
 
     m_virtualKeyMap[s_controlKeys[i].m_virtualKey] = s_controlKeys[i].m_keyID;
   }
-}
-
-bool OSXKeyState::switchInputSource() const
-{
-  bool switched = false;
-  runOnMainTISQueue([this, &switched] { switched = selectNextInputSource(); });
-  return switched;
-}
-
-bool OSXKeyState::selectNextInputSource() const
-{
-  CFStringRef keys[] = {kTISPropertyInputSourceCategory, kTISPropertyInputSourceIsSelectCapable};
-  const void *values[] = {kTISCategoryKeyboardInputSource, kCFBooleanTrue};
-  AutoCFDictionary filter(
-      CFDictionaryCreate(nullptr, (const void **)keys, values, 2, nullptr, nullptr), CFRelease // NOLINT
-  );
-
-  AutoCFArray sources(nullptr, CFRelease);
-  {
-    std::lock_guard<std::mutex> lock(g_tisMutex);
-    sources = AutoCFArray(TISCreateInputSourceList(filter.get(), false), CFRelease);
-  }
-
-  if (!sources) {
-    LOG_WARN("could not read the list of input sources");
-    return false;
-  }
-
-  const auto count = CFArrayGetCount(sources.get());
-  if (count < 2) {
-    LOG_WARN("cannot switch input source, %ld selectable source(s) are enabled", count);
-    return false;
-  }
-
-  AutoTISInputSourceRef current(nullptr, CFRelease);
-  {
-    std::lock_guard<std::mutex> lock(g_tisMutex);
-    current = AutoTISInputSourceRef(TISCopyCurrentKeyboardInputSource(), CFRelease);
-  }
-
-  CFIndex currentIndex = -1;
-  if (current) {
-    std::lock_guard<std::mutex> lock(g_tisMutex);
-    const auto currentId = TISGetInputSourceProperty(current.get(), kTISPropertyInputSourceID);
-    for (CFIndex i = 0; i < count && currentId != nullptr; ++i) {
-      auto source = (TISInputSourceRef)CFArrayGetValueAtIndex(sources.get(), i);
-      if (auto id = TISGetInputSourceProperty(source, kTISPropertyInputSourceID);
-          id != nullptr && CFEqual(static_cast<CFStringRef>(id), static_cast<CFStringRef>(currentId))) {
-        currentIndex = i;
-        break;
-      }
-    }
-  }
-
-  auto next = (TISInputSourceRef)CFArrayGetValueAtIndex(sources.get(), (currentIndex + 1) % count);
-
-  OSStatus status = noErr;
-  {
-    std::lock_guard<std::mutex> lock(g_tisMutex);
-    status = TISSelectInputSource(next);
-  }
-
-  if (status != noErr) {
-    LOG_WARN("could not select the next input source, error %d", static_cast<int>(status));
-    return false;
-  }
-
-  return true;
-}
-
-void OSXKeyState::fakeKeyDown(KeyID id, KeyModifierMask mask, KeyButton button, const std::string &lang)
-{
-  if (id == kKeySwitchInputSource) {
-    switchInputSource();
-    return;
-  }
-
-  KeyState::fakeKeyDown(id, mask, button, lang);
-}
-
-bool OSXKeyState::fakeKeyRepeat(
-    KeyID id, KeyModifierMask mask, int32_t count, KeyButton button, const std::string &lang
-)
-{
-  if (id == kKeySwitchInputSource) {
-    return true;
-  }
-
-  return KeyState::fakeKeyRepeat(id, mask, count, button, lang);
 }
 
 KeyModifierMask OSXKeyState::mapModifiersFromOSX(uint32_t mask) const

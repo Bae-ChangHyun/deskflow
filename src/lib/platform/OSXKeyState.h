@@ -86,11 +86,6 @@ public:
 
   CGEventFlags getModifierStateAsOSXFlags() const;
 
-public:
-  // IKeyState overrides
-  void fakeKeyDown(KeyID id, KeyModifierMask mask, KeyButton button, const std::string &lang) override;
-  bool fakeKeyRepeat(KeyID id, KeyModifierMask mask, int32_t count, KeyButton button, const std::string &lang) override;
-
 protected:
   // KeyState overrides
   void getKeyMap(deskflow::KeyMap &keyMap) override;
@@ -98,12 +93,6 @@ protected:
 
 private:
   class KeyResource;
-
-  // Selects the next enabled keyboard input source. Returns false when there is nothing to switch to.
-  bool switchInputSource() const;
-
-  // Body of switchInputSource, only ever called on the main queue.
-  bool selectNextInputSource() const;
 
   // Add hard coded special keys to a deskflow::KeyMap.
   void getKeyMapForSpecialKeys(deskflow::KeyMap &keyMap, int32_t group) const;

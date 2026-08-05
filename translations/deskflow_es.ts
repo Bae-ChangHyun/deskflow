@@ -954,10 +954,6 @@ Además, verifique que puede %1 el archivo de configuración del servidor: %2</t
         <translation type="unfinished">El nombre de usuario no puede ser el mismo que un alias. Elimine el alias o cambie el nombre de usuario.</translation>
     </message>
     <message>
-        <source>Switch input source</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>Key this screen receives instead.</source>
         <translation type="unfinished"></translation>
     </message>

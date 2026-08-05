@@ -954,10 +954,6 @@ Inoltre, verifica di poter %1 il file di configurazione del server: %2</translat
         <translation>Il nome dello schermo non può essere uguale a un alias. Rimuovi l&apos;alias o modifica il nome dello schermo.</translation>
     </message>
     <message>
-        <source>Switch input source</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>Key this screen receives instead.</source>
         <translation type="unfinished"></translation>
     </message>

@@ -954,10 +954,6 @@ Additionally, check you are able to %1 the server config file: %2</source>
         <translation>Имя экрана не может совпадать с псевдонимом. Удалите псевдоним или измените имя экрана.</translation>
     </message>
     <message>
-        <source>Switch input source</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>Key this screen receives instead.</source>
         <translation type="unfinished"></translation>
     </message>
