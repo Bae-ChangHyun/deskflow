@@ -58,6 +58,13 @@ public:
   using ScreenKeyMap = std::map<KeyID, KeyID>;
   using Interval = std::pair<float, float>;
 
+  struct MappedKeyEvent
+  {
+    KeyID m_id;
+    KeyModifierMask m_mask;
+    bool m_repeatable;
+  };
+
   class CellEdge
   {
   public:
@@ -361,6 +368,8 @@ public:
   //! Rewrite \p id for \p name, returning it unchanged when no rewrite applies
   KeyID mapKey(const std::string &name, KeyID id) const;
 
+  MappedKeyEvent mapKeyEvent(const std::string &name, KeyID id, KeyModifierMask mask) const;
+
   //! Add a key rewrite to a screen, replacing any existing rewrite of \p from
   bool addKeyMapping(const std::string &name, KeyID from, KeyID to);
 
@@ -407,6 +416,7 @@ public:
   //@}
 
 private:
+  static KeyModifierMask modifierMaskForKey(KeyID id);
   void readSection(ConfigReadContext &);
   void readSectionOptions(ConfigReadContext &);
   void readSectionScreens(ConfigReadContext &);
