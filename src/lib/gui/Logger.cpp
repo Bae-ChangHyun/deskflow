@@ -24,6 +24,10 @@ const auto kForceDebugMessages = QStringList{
     QStringLiteral("Retrying to obtain clipboard."), QStringLiteral("Unable to obtain clipboard.")
 };
 
+// QPlainTextEdit warns from inside appendPlainText once the log view starts
+// trimming to maximumBlockCount, and the warning is itself a log line.
+const auto kDroppedMessagePrefixes = QStringList{QStringLiteral("QTextCursor::setPosition")};
+
 QString printLine(FILE *out, const QString &type, const QString &message, const QString &fileLine = {})
 {
   const auto datetime = QDateTime::currentDateTime().toString(Qt::ISODateWithMs);
@@ -52,6 +56,12 @@ QString printLine(FILE *out, const QString &type, const QString &message, const 
 
 void Logger::handleMessage(const QtMsgType type, const QString &fileLine, const QString &message)
 {
+  for (const auto &prefix : kDroppedMessagePrefixes) {
+    if (message.startsWith(prefix)) {
+      return;
+    }
+  }
+
   auto mutatedType = type;
   if (kForceDebugMessages.contains(message)) {
     mutatedType = QtDebugMsg;

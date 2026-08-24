@@ -11,6 +11,7 @@
 #include "ScreenConfig.h"
 
 #include "common/QSettingsProxy.h"
+#include "deskflow/OptionTypes.h"
 
 #include <QIcon>
 #include <QList>
@@ -31,13 +32,14 @@ class Screen : public ScreenConfig
   friend QDataStream &operator<<(QDataStream &outStream, const Screen &screen)
   {
     return outStream << screen.name() << screen.switchCornerSize() << screen.aliases() << screen.modifiers()
-                     << screen.switchCorners() << screen.fixes() << screen.isServer();
+                     << screen.switchCorners() << screen.fixes() << screen.isServer() << screen.mouseSpeed()
+                     << screen.keyMappings();
   }
 
   friend QDataStream &operator>>(QDataStream &inStream, Screen &screen)
   {
     return inStream >> screen.m_Name >> screen.m_SwitchCornerSize >> screen.m_Aliases >> screen.m_Modifiers >>
-           screen.m_SwitchCorners >> screen.m_Fixes >> screen.m_isServer;
+           screen.m_SwitchCorners >> screen.m_Fixes >> screen.m_isServer >> screen.m_MouseSpeed >> screen.m_KeyMappings;
   }
 
 public:
@@ -79,6 +81,14 @@ public:
   [[nodiscard]] int switchCornerSize() const
   {
     return m_SwitchCornerSize;
+  }
+  [[nodiscard]] int mouseSpeed() const
+  {
+    return m_MouseSpeed;
+  }
+  [[nodiscard]] const QStringList &keyMappings() const
+  {
+    return m_KeyMappings;
   }
   [[nodiscard]] bool fix(const Fix f) const
   {
@@ -143,6 +153,14 @@ protected:
   {
     m_SwitchCornerSize = val;
   }
+  void setMouseSpeed(const int val)
+  {
+    m_MouseSpeed = val;
+  }
+  QStringList &keyMappings()
+  {
+    return m_KeyMappings;
+  }
   void setFix(const Fix f, const bool on)
   {
     m_Fixes[static_cast<int8_t>(f)] = on;
@@ -163,6 +181,8 @@ private:
   QList<int> m_Modifiers = {0, 1, 2, 3, 4, 5, 6};
   QList<bool> m_SwitchCorners = {false, false, false, false};
   int m_SwitchCornerSize = 0;
+  int m_MouseSpeed = kDefaultMouseSpeed;
+  QStringList m_KeyMappings;
   QList<bool> m_Fixes{false, false, false, false};
   bool m_Swapped = false;
   bool m_isServer = false;

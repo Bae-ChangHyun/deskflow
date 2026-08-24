@@ -105,6 +105,8 @@ add_library(${target} STATIC
   widgets/FingerprintPreview.cpp
   widgets/FingerprintPreview.h
   widgets/KeySequenceWidget.cpp
+  widgets/KeyCaptureButton.cpp
+  widgets/KeyCaptureButton.h
   widgets/KeySequenceWidget.h
   widgets/LogDock.cpp
   widgets/LogDock.h
@@ -124,6 +126,7 @@ add_library(${target} STATIC
 
 target_link_libraries(
   ${target}
+  app
   common
   platform
   Qt6::Core

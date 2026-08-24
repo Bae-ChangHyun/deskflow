@@ -189,6 +189,34 @@ p, li { white-space: pre-wrap; }
         <source>Use dynamic reconnection time based on connection attempts</source>
         <translation type="unfinished">Использовать динамическое время переподключения в зависимости от попыток подключения</translation>
     </message>
+    <message>
+        <source>macOS Reliability</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Restart the client core shortly after macOS wakes to avoid stale connections.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Restart client core after waking from sleep</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Restart the client core when its resident memory reaches the configured limit. This briefly interrupts the connection.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Restart client core when memory exceeds the limit</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Memory limit</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source> MiB</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>FingerprintDialog</name>
@@ -290,6 +318,21 @@ Do you want to connect to the server?
     <message>
         <source>Enter the specification for the hotkey:</source>
         <translation>Введите сочетание для горячей клавиши:</translation>
+    </message>
+</context>
+<context>
+    <name>KeyCaptureButton</name>
+    <message>
+        <source>Press a key...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Unrecognized key</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Click, then press a key</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -911,11 +954,75 @@ Additionally, check you are able to %1 the server config file: %2</source>
         <translation>Имя экрана не может совпадать с псевдонимом. Удалите псевдоним или измените имя экрана.</translation>
     </message>
     <message>
+        <source>Key this screen receives instead.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Press the key you want to map first</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Choose what the key should send</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Unknown key: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>%1 is already mapped</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Alt Gr</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Alt &amp;Gr</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Pointer</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>&amp;Speed</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Pointer speed while the mouse is on this screen, relative to the server screen.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source> %</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A&amp;dd</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>R&amp;emove</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Extra Key Mappings</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Key pressed</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Key sent</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>or</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Use this for an action, or for a key your keyboard does not have.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>

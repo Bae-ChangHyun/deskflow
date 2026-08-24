@@ -24,4 +24,5 @@ public:
 
 private:
   QPlainTextEdit *m_textLog = nullptr;
+  bool m_appending = false;
 };

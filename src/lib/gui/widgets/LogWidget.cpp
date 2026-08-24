@@ -26,14 +26,20 @@ LogWidget::LogWidget(QWidget *parent) : QWidget{parent}, m_textLog{new QPlainTex
 
   setLayout(layout);
 
-  connect(
-      deskflow::gui::Logger::instance(), &deskflow::gui::Logger::newLine, m_textLog, &QPlainTextEdit::appendPlainText
-  );
+  connect(deskflow::gui::Logger::instance(), &deskflow::gui::Logger::newLine, this, &LogWidget::appendLine);
 }
 
 void LogWidget::appendLine(const QString &msg)
 {
+  // appendPlainText warns while trimming to maximumBlockCount, and the message
+  // handler feeds that warning back here, so re-entry never ends.
+  if (m_appending) {
+    return;
+  }
+
+  m_appending = true;
   m_textLog->appendPlainText(msg);
+  m_appending = false;
 }
 
 void LogWidget::findNext(const QString &text)

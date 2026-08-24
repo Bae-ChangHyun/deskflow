@@ -55,6 +55,32 @@ void OSXKeyStateTests::mapModifiersFromOSX_OSXMask()
   QCOMPARE(outMask, KeyModifierNumLock);
 }
 
+void OSXKeyStateTests::mapRightModifiersToMac()
+{
+  deskflow::KeyMap keyMap;
+  EventQueue eventQueue;
+  OSXKeyState keyState(&eventQueue, keyMap, {"en"}, true);
+  keyState.updateKeyMap();
+
+  uint32_t macVirtualKey = 0;
+  uint32_t macModifierMask = 0;
+
+  QVERIFY(keyState.mapDeskflowHotKeyToMac(kKeyShift_R, 0, macVirtualKey, macModifierMask));
+  QCOMPARE(macVirtualKey, static_cast<uint32_t>(kVK_RightShift));
+
+  QVERIFY(keyState.mapDeskflowHotKeyToMac(kKeyControl_R, 0, macVirtualKey, macModifierMask));
+  QCOMPARE(macVirtualKey, static_cast<uint32_t>(kVK_RightControl));
+
+  QVERIFY(keyState.mapDeskflowHotKeyToMac(kKeyAlt_R, 0, macVirtualKey, macModifierMask));
+  QCOMPARE(macVirtualKey, static_cast<uint32_t>(kVK_RightOption));
+
+  QVERIFY(keyState.mapDeskflowHotKeyToMac(kKeySuper_R, 0, macVirtualKey, macModifierMask));
+  QCOMPARE(macVirtualKey, static_cast<uint32_t>(kVK_RightCommand));
+
+  QVERIFY(keyState.mapDeskflowHotKeyToMac(kKeyMeta_R, 0, macVirtualKey, macModifierMask));
+  QCOMPARE(macVirtualKey, static_cast<uint32_t>(kVK_RightCommand));
+}
+
 void OSXKeyStateTests::fakePollShift()
 {
   deskflow::KeyMap keyMap;

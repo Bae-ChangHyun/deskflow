@@ -53,6 +53,12 @@ static const OptionID kOptionScreenSwitchNeedsControl = OPTION_CODE("SSNC");
 static const OptionID kOptionScreenSwitchNeedsAlt = OPTION_CODE("SSNA");
 static const OptionID kOptionXTestXineramaUnaware = OPTION_CODE("XTXU");
 static const OptionID kOptionScreenPreserveFocus = OPTION_CODE("SFOC");
+static const OptionID kOptionScreenMouseSpeed = OPTION_CODE("SMSP");
+
+//! Bounds for kOptionScreenMouseSpeed, which is a percentage
+static const OptionValue kMinMouseSpeed = 25;
+static const OptionValue kMaxMouseSpeed = 400;
+static const OptionValue kDefaultMouseSpeed = 100;
 static const OptionID kOptionRelativeMouseMoves = OPTION_CODE("MDLT");
 static const OptionID kOptionWin32KeepForeground = OPTION_CODE("_KFW");
 static const OptionID kOptionDefaultLockToScreenState = OPTION_CODE("LTSS");

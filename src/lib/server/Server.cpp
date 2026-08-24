@@ -13,6 +13,7 @@
 #include "deskflow/AppUtil.h"
 #include "deskflow/DeskflowException.h"
 #include "deskflow/IPlatformScreen.h"
+#include "deskflow/KeyMap.h"
 #include "deskflow/OptionTypes.h"
 #include "deskflow/PacketStreamFilter.h"
 #include "deskflow/ProtocolTypes.h"
@@ -1518,6 +1519,22 @@ void Server::onScreensaver(bool activated)
   }
 }
 
+Server::ServerConfig::MappedKeyEvent
+Server::mapKeyForScreen(const std::string &screen, KeyID id, KeyModifierMask mask) const
+{
+  const auto mapped = m_config->mapKeyEvent(screen, id, mask);
+  if (mapped.m_id == id) {
+    LOG_DEBUG("key %s to %s", deskflow::KeyMap::formatKey(id, 0).c_str(), screen.c_str());
+  } else {
+    LOG_DEBUG(
+        "key %s mapped to %s for %s", deskflow::KeyMap::formatKey(id, 0).c_str(),
+        deskflow::KeyMap::formatKey(mapped.m_id, 0).c_str(), screen.c_str()
+    );
+  }
+
+  return mapped;
+}
+
 void Server::onKeyDown(KeyID id, KeyModifierMask mask, KeyButton button, const std::string &lang, const char *screens)
 {
   LOG_VERBOSE("onKeyDown id=%d mask=0x%04x button=0x%04x lang=%s", id, mask, button, lang.c_str());
@@ -1525,7 +1542,8 @@ void Server::onKeyDown(KeyID id, KeyModifierMask mask, KeyButton button, const s
 
   // relay
   if (!m_keyboardBroadcasting && IKeyState::KeyInfo::isDefault(screens)) {
-    m_active->keyDown(id, mask, button, lang);
+    const auto mapped = mapKeyForScreen(getName(m_active), id, mask);
+    m_active->keyDown(mapped.m_id, mapped.m_mask, button, lang);
   } else {
     if (!screens && m_keyboardBroadcasting) {
       screens = m_keyboardBroadcastingScreens.c_str();
@@ -1535,7 +1553,8 @@ void Server::onKeyDown(KeyID id, KeyModifierMask mask, KeyButton button, const s
     }
     for (ClientList::const_iterator index = m_clients.begin(); index != m_clients.end(); ++index) {
       if (IKeyState::KeyInfo::contains(screens, index->first)) {
-        index->second->keyDown(id, mask, button, lang);
+        const auto mapped = mapKeyForScreen(index->first, id, mask);
+        index->second->keyDown(mapped.m_id, mapped.m_mask, button, lang);
       }
     }
   }
@@ -1548,7 +1567,8 @@ void Server::onKeyUp(KeyID id, KeyModifierMask mask, KeyButton button, const cha
 
   // relay
   if (!m_keyboardBroadcasting && IKeyState::KeyInfo::isDefault(screens)) {
-    m_active->keyUp(id, mask, button);
+    const auto mapped = mapKeyForScreen(getName(m_active), id, mask);
+    m_active->keyUp(mapped.m_id, mapped.m_mask, button);
   } else {
     if (!screens && m_keyboardBroadcasting) {
       screens = m_keyboardBroadcastingScreens.c_str();
@@ -1558,7 +1578,8 @@ void Server::onKeyUp(KeyID id, KeyModifierMask mask, KeyButton button, const cha
     }
     for (ClientList::const_iterator index = m_clients.begin(); index != m_clients.end(); ++index) {
       if (IKeyState::KeyInfo::contains(screens, index->first)) {
-        index->second->keyUp(id, mask, button);
+        const auto mapped = mapKeyForScreen(index->first, id, mask);
+        index->second->keyUp(mapped.m_id, mapped.m_mask, button);
       }
     }
   }
@@ -1573,7 +1594,11 @@ void Server::onKeyRepeat(KeyID id, KeyModifierMask mask, int32_t count, KeyButto
   assert(m_active != nullptr);
 
   // relay
-  m_active->keyRepeat(id, mask, count, button, lang);
+  const auto mapped = mapKeyForScreen(getName(m_active), id, mask);
+  if (!mapped.m_repeatable) {
+    return;
+  }
+  m_active->keyRepeat(mapped.m_id, mapped.m_mask, count, button, lang);
 }
 
 void Server::onMouseDown(ButtonID id)
@@ -1691,28 +1716,40 @@ bool Server::onMouseMovePrimary(int32_t x, int32_t y)
   return false;
 }
 
+double Server::activeScreenMouseSpeed() const
+{
+  const Config::ScreenOptions *options = m_config->getOptions(getName(m_active));
+  if (options == nullptr || !options->contains(kOptionScreenMouseSpeed)) {
+    options = m_config->getOptions("");
+  }
+
+  if (options == nullptr) {
+    return 1.0;
+  }
+
+  const auto i = options->find(kOptionScreenMouseSpeed);
+  if (i == options->end()) {
+    return 1.0;
+  }
+
+  return std::clamp(i->second, kMinMouseSpeed, kMaxMouseSpeed) / 100.0;
+}
+
 void Server::onMouseMoveSecondary(int32_t dx, int32_t dy)
 {
   LOG_VERBOSE("mouse move on secondary: %+d,%+d", dx, dy);
-
-  // TODO: move this to client side and use a qt setting or cli arg instead of env var.
-  const static auto adjustEnv = "DESKFLOW_MOUSE_ADJUSTMENT";
-  if (const char *envVal = std::getenv(adjustEnv); envVal) {
-    try {
-      double multiplier = std::stod(envVal);
-      dx = static_cast<int32_t>(std::round(dx * multiplier));
-      dy = static_cast<int32_t>(std::round(dy * multiplier));
-      LOG_VERBOSE("adjusted mouse x %.2f: %+d,%+d", multiplier, dx, dy);
-    } catch (const std::exception &e) {
-      LOG_ERR("invalid %s value: %s", adjustEnv, e.what());
-    }
-  }
 
   // mouse move on secondary (client's) screen
   assert(m_active != nullptr);
   if (m_active == m_primaryClient) {
     // stale event -- we're actually on the primary screen
     return;
+  }
+
+  if (const auto multiplier = activeScreenMouseSpeed(); multiplier != 1.0) {
+    dx = static_cast<int32_t>(std::round(dx * multiplier));
+    dy = static_cast<int32_t>(std::round(dy * multiplier));
+    LOG_VERBOSE("adjusted mouse by %.2f: %+d,%+d", multiplier, dx, dy);
   }
 
   // if doing relative motion on secondary screens and we're locked

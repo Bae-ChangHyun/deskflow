@@ -334,6 +334,11 @@ private:
   void onMouseUp(ButtonID);
   bool onMouseMovePrimary(int32_t x, int32_t y);
   void onMouseMoveSecondary(int32_t dx, int32_t dy);
+
+  //! Pointer speed of the active screen as a multiplier, 1.0 when unset
+  double activeScreenMouseSpeed() const;
+
+  ServerConfig::MappedKeyEvent mapKeyForScreen(const std::string &screen, KeyID id, KeyModifierMask mask) const;
   void onMouseWheel(int32_t xDelta, int32_t yDelta);
 
   // add client to list and attach event handlers for client

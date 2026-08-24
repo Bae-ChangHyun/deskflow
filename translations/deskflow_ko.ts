@@ -189,6 +189,34 @@ p, li { white-space: pre-wrap; }
         <source>Use dynamic reconnection time based on connection attempts</source>
         <translation type="unfinished">연결 시도 횟수에 따라 동적 재연결 시간을 사용합니다</translation>
     </message>
+    <message>
+        <source>macOS Reliability</source>
+        <translation>macOS 안정성</translation>
+    </message>
+    <message>
+        <source>Restart the client core shortly after macOS wakes to avoid stale connections.</source>
+        <translation>오래된 연결이 남지 않도록 macOS가 깨어난 직후 클라이언트 코어를 다시 시작합니다.</translation>
+    </message>
+    <message>
+        <source>Restart client core after waking from sleep</source>
+        <translation>잠자기 해제 후 클라이언트 코어 다시 시작</translation>
+    </message>
+    <message>
+        <source>Restart the client core when its resident memory reaches the configured limit. This briefly interrupts the connection.</source>
+        <translation>상주 메모리가 설정된 한도에 도달하면 클라이언트 코어를 다시 시작합니다. 연결이 잠시 끊깁니다.</translation>
+    </message>
+    <message>
+        <source>Restart client core when memory exceeds the limit</source>
+        <translation>메모리 사용량이 한도를 초과하면 클라이언트 코어 다시 시작</translation>
+    </message>
+    <message>
+        <source>Memory limit</source>
+        <translation>메모리 한도</translation>
+    </message>
+    <message>
+        <source> MiB</source>
+        <translation> MiB</translation>
+    </message>
 </context>
 <context>
     <name>FingerprintDialog</name>
@@ -290,6 +318,21 @@ Do you want to connect to the server?
     <message>
         <source>Enter the specification for the hotkey:</source>
         <translation>단축키를 지정하세요:</translation>
+    </message>
+</context>
+<context>
+    <name>KeyCaptureButton</name>
+    <message>
+        <source>Press a key...</source>
+        <translation>키를 누르세요...</translation>
+    </message>
+    <message>
+        <source>Unrecognized key</source>
+        <translation>인식할 수 없는 키</translation>
+    </message>
+    <message>
+        <source>Click, then press a key</source>
+        <translation>클릭 후 키를 누르세요</translation>
     </message>
 </context>
 <context>
@@ -599,15 +642,15 @@ Additionally, check you are able to %1 the server config file: %2</source>
     </message>
     <message>
         <source>Don&apos;t show this again</source>
-        <translation type="unfinished"></translation>
+        <translation>다시 표시하지 않기</translation>
     </message>
     <message>
         <source>Missing Keyboard Layouts</source>
-        <translation type="unfinished"></translation>
+        <translation>키보드 레이아웃 없음</translation>
     </message>
     <message>
         <source>&lt;p&gt;Keyboard layout support requires matching layouts on all computers. The following layouts from the other computer are not installed on this computer:&lt;/p&gt;&lt;p&gt;&lt;b&gt;%1&lt;/b&gt;&lt;/p&gt;&lt;p&gt;Please install them to enable support for these layouts.&lt;/p&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;p&gt;키보드 레이아웃을 지원하려면 모든 컴퓨터에 같은 레이아웃이 설치되어 있어야 합니다. 상대 컴퓨터의 다음 레이아웃이 이 컴퓨터에 설치되어 있지 않습니다:&lt;/p&gt;&lt;p&gt;&lt;b&gt;%1&lt;/b&gt;&lt;/p&gt;&lt;p&gt;해당 레이아웃을 지원하려면 설치하세요.&lt;/p&gt;</translation>
     </message>
 </context>
 <context>
@@ -911,12 +954,76 @@ Additionally, check you are able to %1 the server config file: %2</source>
         <translation>컴퓨터 이름은 별칭과 같을 수 없습니다. 별칭을 삭제하거나 컴퓨터 이름을 변경하세요.</translation>
     </message>
     <message>
+        <source>Key this screen receives instead.</source>
+        <translation>이 화면이 대신 받을 키입니다.</translation>
+    </message>
+    <message>
+        <source>Press the key you want to map first</source>
+        <translation>매핑할 키를 먼저 눌러주세요</translation>
+    </message>
+    <message>
+        <source>Choose what the key should send</source>
+        <translation>그 키가 보낼 것을 지정하세요</translation>
+    </message>
+    <message>
+        <source>Unknown key: %1</source>
+        <translation>알 수 없는 키: %1</translation>
+    </message>
+    <message>
+        <source>%1 is already mapped</source>
+        <translation>%1 은(는) 이미 매핑되어 있습니다</translation>
+    </message>
+    <message>
         <source>Alt Gr</source>
-        <translation type="unfinished"></translation>
+        <translation>Alt Gr</translation>
     </message>
     <message>
         <source>Alt &amp;Gr</source>
-        <translation type="unfinished"></translation>
+        <translation>Alt &amp;Gr</translation>
+    </message>
+    <message>
+        <source>Pointer</source>
+        <translation>포인터</translation>
+    </message>
+    <message>
+        <source>&amp;Speed</source>
+        <translation>속도(&amp;S)</translation>
+    </message>
+    <message>
+        <source>Pointer speed while the mouse is on this screen, relative to the server screen.</source>
+        <translation>이 화면에 마우스가 있을 때의 포인터 속도입니다. 서버 화면을 기준으로 합니다.</translation>
+    </message>
+    <message>
+        <source> %</source>
+        <translation> %</translation>
+    </message>
+    <message>
+        <source>A&amp;dd</source>
+        <translation>추가(&amp;D)</translation>
+    </message>
+    <message>
+        <source>R&amp;emove</source>
+        <translation>삭제(&amp;E)</translation>
+    </message>
+    <message>
+        <source>Extra Key Mappings</source>
+        <translation>추가 키 매핑</translation>
+    </message>
+    <message>
+        <source>Key pressed</source>
+        <translation>누른 키</translation>
+    </message>
+    <message>
+        <source>Key sent</source>
+        <translation>보낼 키</translation>
+    </message>
+    <message>
+        <source>or</source>
+        <translation>또는</translation>
+    </message>
+    <message>
+        <source>Use this for an action, or for a key your keyboard does not have.</source>
+        <translation>동작을 지정하거나, 내 키보드에 없는 키를 고를 때 사용합니다.</translation>
     </message>
 </context>
 <context>

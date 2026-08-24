@@ -93,6 +93,7 @@ elseif(APPLE)
     OSXPowerManager.cpp
     OSXPowerManager.h
     OSXScreen.h
+    OSXScreenCursor.h
     OSXScreen.mm
     OSXScreenSaver.cpp
     OSXScreenSaver.h
@@ -121,6 +122,8 @@ elseif(UNIX)
       XWindowsClipboardBMPConverter.h
       XWindowsClipboardHTMLConverter.cpp
       XWindowsClipboardHTMLConverter.h
+      XWindowsClipboardPNGConverter.cpp
+      XWindowsClipboardPNGConverter.h
       XWindowsClipboardTextConverter.cpp
       XWindowsClipboardTextConverter.h
       XWindowsClipboardUCS2Converter.cpp

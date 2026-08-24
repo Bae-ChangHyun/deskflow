@@ -31,12 +31,17 @@ public Q_SLOTS:
   void accept() override;
 
 private Q_SLOTS:
+  void addKeyMapping();
+  void removeKeyMapping() const;
+  void keyMappingSelected() const;
   void addAlias();
   void removeAlias() const;
   void checkNewAliasName(const QString &text);
   void aliasSelected();
 
 private:
+  void fillKeyNames() const;
+
   std::unique_ptr<Ui::ScreenSettingsDialog> ui;
   Screen *m_screen;
 };

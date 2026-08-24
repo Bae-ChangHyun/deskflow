@@ -8,10 +8,13 @@
 #include "ScreenSettingsDialog.h"
 #include "ui_ScreenSettingsDialog.h"
 
+#include "deskflow/KeyMap.h"
+#include "deskflow/KeyTypes.h"
 #include "gui/config/Screen.h"
 #include "validators/AliasValidator.h"
 #include "validators/ScreenNameValidator.h"
 #include "validators/ValidationError.h"
+#include "widgets/KeyCaptureButton.h"
 
 #include <QMessageBox>
 
@@ -55,6 +58,12 @@ ScreenSettingsDialog::ScreenSettingsDialog(QWidget *parent, Screen *screen, cons
   ui->chkDeadBottomLeft->setChecked(m_screen->switchCorner(static_cast<int>(BottomLeft)));
   ui->chkDeadBottomRight->setChecked(m_screen->switchCorner(static_cast<int>(BottomRight)));
   ui->sbSwitchCornerSize->setValue(m_screen->switchCornerSize());
+  ui->sbMouseSpeed->setValue(m_screen->mouseSpeed());
+
+  fillKeyNames();
+  for (const auto &mapping : m_screen->keyMappings()) {
+    new QListWidgetItem(mapping, ui->listKeyMappings);
+  }
 
   ui->chkFixCapsLock->setChecked(m_screen->fix(CapsLock));
   ui->chkFixNumLock->setChecked(m_screen->fix(NumLock));
@@ -63,6 +72,15 @@ ScreenSettingsDialog::ScreenSettingsDialog(QWidget *parent, Screen *screen, cons
 
   connect(ui->buttonBox, &QDialogButtonBox::accepted, this, &ScreenSettingsDialog::accept);
   connect(ui->buttonBox, &QDialogButtonBox::rejected, this, &ScreenSettingsDialog::reject);
+  connect(ui->btnAddMapping, &QPushButton::clicked, this, &ScreenSettingsDialog::addKeyMapping);
+  connect(ui->btnCaptureTo, &KeyCaptureButton::keyCaptured, this, [this] { ui->comboMapTo->setCurrentIndex(0); });
+  connect(ui->comboMapTo, &QComboBox::currentIndexChanged, this, [this](int index) {
+    if (index > 0) {
+      ui->btnCaptureTo->clear();
+    }
+  });
+  connect(ui->btnRemoveMapping, &QPushButton::clicked, this, &ScreenSettingsDialog::removeKeyMapping);
+  connect(ui->listKeyMappings, &QListWidget::itemSelectionChanged, this, &ScreenSettingsDialog::keyMappingSelected);
   connect(ui->btnAddAlias, &QPushButton::clicked, this, &ScreenSettingsDialog::addAlias);
   connect(ui->btnRemoveAlias, &QPushButton::clicked, this, &ScreenSettingsDialog::removeAlias);
   connect(ui->lineAddAlias, &QLineEdit::textChanged, this, &ScreenSettingsDialog::checkNewAliasName);
@@ -113,6 +131,12 @@ void ScreenSettingsDialog::accept()
   m_screen->setSwitchCorner(BottomLeft, ui->chkDeadBottomLeft->isChecked());
   m_screen->setSwitchCorner(BottomRight, ui->chkDeadBottomRight->isChecked());
   m_screen->setSwitchCornerSize(ui->sbSwitchCornerSize->value());
+  m_screen->setMouseSpeed(ui->sbMouseSpeed->value());
+
+  m_screen->keyMappings().clear();
+  for (int i = 0; i < ui->listKeyMappings->count(); i++) {
+    m_screen->keyMappings().append(ui->listKeyMappings->item(i)->text());
+  }
 
   m_screen->setFix(CapsLock, ui->chkFixCapsLock->isChecked());
   m_screen->setFix(NumLock, ui->chkFixNumLock->isChecked());
@@ -120,6 +144,76 @@ void ScreenSettingsDialog::accept()
   m_screen->setFix(XTest, ui->chkFixXTest->isChecked());
 
   QDialog::accept();
+}
+
+void ScreenSettingsDialog::fillKeyNames() const
+{
+  ui->comboMapTo->addItem(QString(), QString());
+
+  QStringList names;
+  for (const KeyNameMapEntry *entry = kKeyNameMap; entry->m_name != nullptr; ++entry) {
+    names.append(QString::fromUtf8(entry->m_name));
+  }
+  names.sort(Qt::CaseInsensitive);
+
+  for (const auto &name : names) {
+    ui->comboMapTo->addItem(name, name);
+  }
+
+  ui->comboMapTo->setCurrentIndex(0);
+  ui->btnCaptureTo->setToolTip(tr("Key this screen receives instead."));
+}
+
+void ScreenSettingsDialog::addKeyMapping()
+{
+  const auto captured = ui->btnCaptureKey->capturedKey();
+  if (captured == kKeyNone) {
+    ui->lblMappingError->setText(tr("Press the key you want to map first"));
+    return;
+  }
+
+  const auto from = QString::fromStdString(deskflow::KeyMap::formatKey(captured, 0));
+
+  QString to;
+  if (const auto capturedTo = ui->btnCaptureTo->capturedKey(); capturedTo != kKeyNone) {
+    to = QString::fromStdString(deskflow::KeyMap::formatKey(capturedTo, 0));
+  } else if (const auto data = ui->comboMapTo->currentData().toString(); !data.isEmpty()) {
+    to = data;
+  } else {
+    to = ui->comboMapTo->currentText().trimmed();
+  }
+
+  if (to.isEmpty()) {
+    ui->lblMappingError->setText(tr("Choose what the key should send"));
+    return;
+  }
+
+  KeyID parsed = kKeyNone;
+  if (!deskflow::KeyMap::parseKey(to.toStdString(), parsed) || parsed == kKeyNone) {
+    ui->lblMappingError->setText(tr("Unknown key: %1").arg(to));
+    return;
+  }
+
+  if (!ui->listKeyMappings->findItems(from + QStringLiteral(","), Qt::MatchStartsWith).isEmpty()) {
+    ui->lblMappingError->setText(tr("%1 is already mapped").arg(from));
+    return;
+  }
+
+  ui->lblMappingError->clear();
+  new QListWidgetItem(QStringLiteral("%1,%2").arg(from, to), ui->listKeyMappings);
+  ui->btnCaptureKey->clear();
+  ui->btnCaptureTo->clear();
+  ui->comboMapTo->setCurrentIndex(0);
+}
+
+void ScreenSettingsDialog::removeKeyMapping() const
+{
+  qDeleteAll(ui->listKeyMappings->selectedItems());
+}
+
+void ScreenSettingsDialog::keyMappingSelected() const
+{
+  ui->btnRemoveMapping->setEnabled(!ui->listKeyMappings->selectedItems().isEmpty());
 }
 
 void ScreenSettingsDialog::addAlias()
