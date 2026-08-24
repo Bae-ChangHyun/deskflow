@@ -1519,15 +1519,16 @@ void Server::onScreensaver(bool activated)
   }
 }
 
-KeyID Server::mapKeyForScreen(const std::string &screen, KeyID id) const
+Server::ServerConfig::MappedKeyEvent
+Server::mapKeyForScreen(const std::string &screen, KeyID id, KeyModifierMask mask) const
 {
-  const auto mapped = m_config->mapKey(screen, id);
-  if (mapped == id) {
+  const auto mapped = m_config->mapKeyEvent(screen, id, mask);
+  if (mapped.m_id == id) {
     LOG_DEBUG("key %s to %s", deskflow::KeyMap::formatKey(id, 0).c_str(), screen.c_str());
   } else {
     LOG_DEBUG(
         "key %s mapped to %s for %s", deskflow::KeyMap::formatKey(id, 0).c_str(),
-        deskflow::KeyMap::formatKey(mapped, 0).c_str(), screen.c_str()
+        deskflow::KeyMap::formatKey(mapped.m_id, 0).c_str(), screen.c_str()
     );
   }
 
@@ -1541,7 +1542,8 @@ void Server::onKeyDown(KeyID id, KeyModifierMask mask, KeyButton button, const s
 
   // relay
   if (!m_keyboardBroadcasting && IKeyState::KeyInfo::isDefault(screens)) {
-    m_active->keyDown(mapKeyForScreen(getName(m_active), id), mask, button, lang);
+    const auto mapped = mapKeyForScreen(getName(m_active), id, mask);
+    m_active->keyDown(mapped.m_id, mapped.m_mask, button, lang);
   } else {
     if (!screens && m_keyboardBroadcasting) {
       screens = m_keyboardBroadcastingScreens.c_str();
@@ -1551,7 +1553,8 @@ void Server::onKeyDown(KeyID id, KeyModifierMask mask, KeyButton button, const s
     }
     for (ClientList::const_iterator index = m_clients.begin(); index != m_clients.end(); ++index) {
       if (IKeyState::KeyInfo::contains(screens, index->first)) {
-        index->second->keyDown(mapKeyForScreen(index->first, id), mask, button, lang);
+        const auto mapped = mapKeyForScreen(index->first, id, mask);
+        index->second->keyDown(mapped.m_id, mapped.m_mask, button, lang);
       }
     }
   }
@@ -1564,7 +1567,8 @@ void Server::onKeyUp(KeyID id, KeyModifierMask mask, KeyButton button, const cha
 
   // relay
   if (!m_keyboardBroadcasting && IKeyState::KeyInfo::isDefault(screens)) {
-    m_active->keyUp(mapKeyForScreen(getName(m_active), id), mask, button);
+    const auto mapped = mapKeyForScreen(getName(m_active), id, mask);
+    m_active->keyUp(mapped.m_id, mapped.m_mask, button);
   } else {
     if (!screens && m_keyboardBroadcasting) {
       screens = m_keyboardBroadcastingScreens.c_str();
@@ -1574,7 +1578,8 @@ void Server::onKeyUp(KeyID id, KeyModifierMask mask, KeyButton button, const cha
     }
     for (ClientList::const_iterator index = m_clients.begin(); index != m_clients.end(); ++index) {
       if (IKeyState::KeyInfo::contains(screens, index->first)) {
-        index->second->keyUp(mapKeyForScreen(index->first, id), mask, button);
+        const auto mapped = mapKeyForScreen(index->first, id, mask);
+        index->second->keyUp(mapped.m_id, mapped.m_mask, button);
       }
     }
   }
@@ -1589,7 +1594,11 @@ void Server::onKeyRepeat(KeyID id, KeyModifierMask mask, int32_t count, KeyButto
   assert(m_active != nullptr);
 
   // relay
-  m_active->keyRepeat(mapKeyForScreen(getName(m_active), id), mask, count, button, lang);
+  const auto mapped = mapKeyForScreen(getName(m_active), id, mask);
+  if (!mapped.m_repeatable) {
+    return;
+  }
+  m_active->keyRepeat(mapped.m_id, mapped.m_mask, count, button, lang);
 }
 
 void Server::onMouseDown(ButtonID id)

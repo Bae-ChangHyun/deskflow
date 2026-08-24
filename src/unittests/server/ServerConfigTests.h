@@ -18,4 +18,7 @@ private Q_SLOTS:
   void equalityCheck_diff_neighbours1();
   void equalityCheck_diff_neighbours2();
   void equalityCheck_diff_neighbours3();
+  void mapKeyEvent_modifierMapping();
+  void mapKeyEvent_modifierToFunctionDoesNotRepeat();
+  void mapKeyEvent_unmappedKey();
 };

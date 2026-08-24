@@ -338,8 +338,7 @@ private:
   //! Pointer speed of the active screen as a multiplier, 1.0 when unset
   double activeScreenMouseSpeed() const;
 
-  //! Apply \p screen's key rewrites to \p id
-  KeyID mapKeyForScreen(const std::string &screen, KeyID id) const;
+  ServerConfig::MappedKeyEvent mapKeyForScreen(const std::string &screen, KeyID id, KeyModifierMask mask) const;
   void onMouseWheel(int32_t xDelta, int32_t yDelta);
 
   // add client to list and attach event handlers for client

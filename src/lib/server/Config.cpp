@@ -24,6 +24,32 @@
 using namespace deskflow::string;
 
 namespace deskflow::server {
+
+KeyModifierMask Config::modifierMaskForKey(KeyID id)
+{
+  switch (id) {
+  case kKeyShift_L:
+  case kKeyShift_R:
+    return KeyModifierShift;
+  case kKeyControl_L:
+  case kKeyControl_R:
+    return KeyModifierControl;
+  case kKeyAlt_L:
+  case kKeyAlt_R:
+    return KeyModifierAlt;
+  case kKeyMeta_L:
+  case kKeyMeta_R:
+    return KeyModifierMeta;
+  case kKeySuper_L:
+  case kKeySuper_R:
+    return KeyModifierSuper;
+  case kKeyAltGr:
+    return KeyModifierAltGr;
+  default:
+    return 0;
+  }
+}
+
 //
 // Config
 //
@@ -322,6 +348,18 @@ KeyID Config::mapKey(const std::string &name, KeyID id) const
 
   const auto mapping = keyMap->find(id);
   return mapping == keyMap->end() ? id : mapping->second;
+}
+
+Config::MappedKeyEvent Config::mapKeyEvent(const std::string &name, KeyID id, KeyModifierMask mask) const
+{
+  const auto mapped = mapKey(name, id);
+  if (mapped == id) {
+    return {id, mask, true};
+  }
+
+  const auto sourceModifier = modifierMaskForKey(id);
+  const auto targetModifier = modifierMaskForKey(mapped);
+  return {mapped, (mask & ~sourceModifier) | targetModifier, sourceModifier == 0 || targetModifier != 0};
 }
 
 bool Config::addKeyMapping(const std::string &name, KeyID from, KeyID to)

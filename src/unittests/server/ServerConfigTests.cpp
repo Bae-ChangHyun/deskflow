@@ -161,4 +161,43 @@ void ServerConfigTests::equalityCheck_diff_neighbours3()
   QVERIFY(a != b);
 }
 
+void ServerConfigTests::mapKeyEvent_modifierMapping()
+{
+  Config config(nullptr);
+  QVERIFY(config.addScreen("macbook"));
+  QVERIFY(config.addKeyMapping("macbook", kKeyAlt_R, kKeyControl_R));
+
+  const auto keyDown = config.mapKeyEvent("macbook", kKeyAlt_R, KeyModifierShift);
+  QCOMPARE(keyDown.m_id, kKeyControl_R);
+  QCOMPARE(keyDown.m_mask, KeyModifierShift | KeyModifierControl);
+
+  const auto keyRepeat = config.mapKeyEvent("macbook", kKeyAlt_R, KeyModifierShift | KeyModifierAlt);
+  QCOMPARE(keyRepeat.m_id, kKeyControl_R);
+  QCOMPARE(keyRepeat.m_mask, KeyModifierShift | KeyModifierControl);
+  QVERIFY(keyRepeat.m_repeatable);
+}
+
+void ServerConfigTests::mapKeyEvent_modifierToFunctionDoesNotRepeat()
+{
+  Config config(nullptr);
+  QVERIFY(config.addScreen("macbook"));
+  QVERIFY(config.addKeyMapping("macbook", kKeyAlt_R, kKeyF16));
+
+  const auto event = config.mapKeyEvent("macbook", kKeyAlt_R, KeyModifierAlt);
+  QCOMPARE(event.m_id, kKeyF16);
+  QCOMPARE(event.m_mask, 0u);
+  QVERIFY(!event.m_repeatable);
+}
+
+void ServerConfigTests::mapKeyEvent_unmappedKey()
+{
+  Config config(nullptr);
+  QVERIFY(config.addScreen("macbook"));
+
+  const auto event = config.mapKeyEvent("macbook", kKeyAlt_R, KeyModifierShift | KeyModifierAlt);
+  QCOMPARE(event.m_id, kKeyAlt_R);
+  QCOMPARE(event.m_mask, KeyModifierShift | KeyModifierAlt);
+  QVERIFY(event.m_repeatable);
+}
+
 QTEST_MAIN(ServerConfigTests)
