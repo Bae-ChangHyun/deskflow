@@ -93,6 +93,7 @@ elseif(APPLE)
     OSXPowerManager.cpp
     OSXPowerManager.h
     OSXScreen.h
+    OSXScreenCursor.h
     OSXScreen.mm
     OSXScreenSaver.cpp
     OSXScreenSaver.h

@@ -8,6 +8,8 @@
 
 #include "platform/OSXScreen.h"
 
+#include "platform/OSXScreenCursor.h"
+
 #include "arch/Arch.h"
 #include "arch/ArchException.h"
 #include "base/Event.h"
@@ -495,6 +497,7 @@ void OSXScreen::postMouseEvent(CGPoint &pos) const
 
   CGEventSetDoubleValueField(event, kCGMouseEventDeltaX, deltaFX);
   CGEventSetDoubleValueField(event, kCGMouseEventDeltaY, deltaFY);
+  CGEventSetIntegerValueField(event, kCGEventSourceUserData, deskflow::platform::kSyntheticMouseEventTag);
 
   CGEventPost(kCGHIDEventTap, event);
 
@@ -1659,19 +1662,12 @@ bool OSXScreen::HotKeyItem::operator<(const HotKeyItem &x) const
 CGEventRef
 OSXScreen::handleCGInputEventSecondary(CGEventTapProxy proxy, CGEventType type, CGEventRef event, void *refcon)
 {
-  // this fix is really screwing with the correct show/hide behavior. it
-  // should be tested better before reintroducing.
-  return event;
-
-  OSXScreen *screen = (OSXScreen *)refcon;
-  if (screen->m_cursorHidden && type == kCGEventMouseMoved) {
-
-    CGPoint pos = CGEventGetLocation(event);
-    if (pos.x != screen->m_xCenter || pos.y != screen->m_yCenter) {
-
-      LOG_DEBUG("show cursor on secondary, type=%d pos=%d,%d", type, pos.x, pos.y);
-      screen->showCursor();
-    }
+  auto *screen = static_cast<OSXScreen *>(refcon);
+  if (screen->m_cursorHidden &&
+      deskflow::platform::shouldShowCursorOnSecondaryEvent(type, event, screen->m_xCenter, screen->m_yCenter)) {
+    const auto pos = CGEventGetLocation(event);
+    LOG_DEBUG("show cursor on secondary, type=%d pos=%.0f,%.0f", type, pos.x, pos.y);
+    screen->showCursor();
   }
   return event;
 }
